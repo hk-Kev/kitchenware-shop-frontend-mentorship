@@ -1,15 +1,15 @@
 .category-btns {
   display: flex;
   justify-content: center;
-  margin: 2em 0;
+  margin: 2rem 0;
 }
 .category-btns button {
   border-radius: 50px;
-  padding: 1.5em 2em;
+  padding: 1.5rem 2rem;
   color: black;
   background-color: white;
   border-width: 2px;
-  margin: 0 1em;
+  margin: 0 1rem;
 }
 .category-btns button:hover,
 .category-btns button:active {
@@ -21,12 +21,12 @@
 @media (max-width: 768px) {
   .category-btns {
     flex-wrap: wrap;
-    gap: 0.75em;
-    margin: 1.5em 0;
-    padding: 0 1em;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+    padding: 0 1rem;
   }
   .category-btns button {
-    padding: 0.9em 1.5em;
+    padding: 0.9rem 1.5rem;
     margin: 0;
   }
 }
