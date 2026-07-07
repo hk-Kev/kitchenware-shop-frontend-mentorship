@@ -1,10 +1,14 @@
+import { Link } from "react-router-dom";
 import "../styles/Footer.css";
 
 export default function Footer() {
   return (
     <div className="footer-container">
       <div>
-        <h3 className="footer-header">KitchenBasics</h3>
+        {/* back to home */}
+        <Link to="/" className="footer-home-link">
+          <h3 className="footer-header">KitchenBasics</h3>
+        </Link>
       </div>
       <div className="footer-nav">
         <a href="#">Privacy Policy</a>

@@ -12,6 +12,11 @@
   font-size: 4ch;
   margin: 1em 0;
 }
+/* no blue link stuff */
+.footer-home-link {
+  text-decoration: none;
+  color: black;
+}
 .footer-nav a {
   text-decoration: none;
   margin: 1em;
