@@ -3,6 +3,9 @@
   display: flex;
   flex-direction: column;
   text-align: center;
+  /* kill the blue link stuff */
+  text-decoration: none;
+  color: #000000;
 }
 
 .product-img {
