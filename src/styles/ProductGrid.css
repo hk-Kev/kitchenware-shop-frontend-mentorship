@@ -6,8 +6,17 @@
 }
 
 @media (max-width: 768px) {
+  /* swipey row on mobile */
   .product-grid {
-    grid-template-columns: 1fr;
+    display: flex;
+    overflow-x: auto;
     gap: 1.5rem;
+  }
+  .product-grid .product-card {
+    flex: 0 0 70%;
+  }
+  /* hide the ugly scrollbar */
+  .product-grid::-webkit-scrollbar {
+    display: none;
   }
 }

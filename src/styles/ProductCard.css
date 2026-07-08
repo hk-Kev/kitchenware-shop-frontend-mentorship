@@ -8,12 +8,38 @@
   color: #000000;
 }
 
+.product-img-wrap {
+  position: relative;
+}
+
 .product-img {
   min-height: 350px;
   background-color: #ffffff;
   border-radius: 25px;
   object-fit: cover;
   width: 100%;
+  display: block;
+}
+
+/* black square with a white + */
+.add-cart-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  background-color: #000000;
+  color: #ffffff;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  /* hidden until hover on desktop */
+  opacity: 0;
+}
+
+.product-card:hover .add-cart-btn {
+  opacity: 1;
 }
 .product-price {
   opacity: 0.5;
@@ -25,6 +51,10 @@
 
 @media (max-width: 768px) {
   .product-img {
-    min-height: 250px;
+    min-height: 150px;
+  }
+  /* no hover on touchscreens so just show it */
+  .add-cart-btn {
+    opacity: 1;
   }
 }

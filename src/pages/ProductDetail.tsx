@@ -1,9 +1,8 @@
 import { useState } from "react";
-import skilletImg from "../assets/images/skillet.png";
 import "../styles/ProductDetail.css";
 
-// just using the same pic 4 times for now
-const thumbs = [skilletImg, skilletImg, skilletImg, skilletImg];
+// 4 empty spots for now, real images come later
+const thumbs = [0, 1, 2, 3];
 
 export default function ProductDetail() {
   // which thumbnail is picked
@@ -19,19 +18,16 @@ export default function ProductDetail() {
       <div className="pd-layout">
         {/* left side, the pictures */}
         <div className="pd-images">
-          <div className="pd-main-img">
-            <img src={thumbs[activeImg]} alt="Professional Chef's Knife" />
-          </div>
+          {/* placeholder area */}
+          <div className="pd-main-img"></div>
 
           <div className="pd-thumbs">
-            {thumbs.map((img, i) => (
+            {thumbs.map((i) => (
               <button
                 key={i}
                 className={"pd-thumb " + (activeImg === i ? "pd-thumb-active" : "")}
                 onClick={() => setActiveImg(i)}
-              >
-                <img src={img} alt="thumbnail" />
-              </button>
+              ></button>
             ))}
           </div>
         </div>

@@ -17,7 +17,13 @@ export default function ProductCard({
   return (
     // link stuff, sends you to the product page
     <Link to={`/products/${id}`} className="product-card">
-      <img src={img} alt={title} className="product-img" />
+      <div className="product-img-wrap">
+        <img src={img} alt={title} className="product-img" />
+        {/* add to cart button, sits in the corner of the image */}
+        <button className="add-cart-btn" aria-label="Add to cart">
+          +
+        </button>
+      </div>
       <h3 className="product-name">{title}</h3>
       <p className="product-price">{price} rwf</p>
     </Link>
