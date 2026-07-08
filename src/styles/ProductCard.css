@@ -21,21 +21,23 @@
   display: block;
 }
 
-/* black square with a white + */
+/* sleek black pill that says Add */
 .add-cart-btn {
   position: absolute;
   bottom: 10px;
   right: 10px;
-  width: 40px;
-  height: 40px;
+  padding: 0.5rem 1.25rem;
   background-color: #000000;
   color: #ffffff;
   border: none;
-  font-size: 1.5rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
   line-height: 1;
   cursor: pointer;
   /* hidden until hover on desktop */
   opacity: 0;
+  /* smooth fade in */
+  transition: opacity 0.3s ease;
 }
 
 .product-card:hover .add-cart-btn {

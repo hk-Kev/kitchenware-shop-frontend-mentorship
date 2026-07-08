@@ -20,8 +20,15 @@ export default function ProductCard({
       <div className="product-img-wrap">
         <img src={img} alt={title} className="product-img" />
         {/* add to cart button, sits in the corner of the image */}
-        <button className="add-cart-btn" aria-label="Add to cart">
-          +
+        <button
+          className="add-cart-btn"
+          aria-label="Add to cart"
+          onClick={(e) => {
+            // stop the link from clicking
+            e.preventDefault();
+          }}
+        >
+          Add
         </button>
       </div>
       <h3 className="product-name">{title}</h3>
