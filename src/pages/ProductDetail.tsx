@@ -57,7 +57,7 @@ export default function ProductDetail() {
             {product.inStock ? (
               <span className="pd-badge">IN STOCK</span>
             ) : (
-              <span className="pd-badge">HIGH CARBON STEEL</span>
+              <span className="pd-badge">OUT OF STOCK</span>
             )}
           </div>
 
@@ -68,13 +68,6 @@ export default function ProductDetail() {
           </div>
 
           <p className="pd-desc">{product.description}</p>
-
-          {/* <ul className="pd-list">
-            
-            <li>8-inch blade length</li>
-            <li>Full tang construction</li>
-            <li>Hand wash only</li>
-          </ul> */}
 
           {/* qty picker + add to cart button */}
           <div className="pd-buy-row">
