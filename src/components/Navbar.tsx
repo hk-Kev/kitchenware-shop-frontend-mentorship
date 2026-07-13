@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faCartShopping,
@@ -13,10 +14,11 @@ export default function Navbar() {
   return (
     <nav>
       <div className="nav-content">
-        <div className="logo-info">
+        {/* logo link, back to home */}
+        <Link to="/" className="logo-info">
           <img src="/logo.png" alt="Our Kithen Logo" id="logo" />
           <p>KitchenBasics</p>
-        </div>
+        </Link>
         <div className={`nav-links ${isMenuOpen ? "open" : ""}`}>
           <a href="#" onClick={() => setIsMenuOpen(false)}>
             Cookware

@@ -1,27 +1,30 @@
 import "../styles/ProductGrid.css";
-import { ProductCard } from "./ProductCard";
-import blenderImg from "../assets/images/blender.png";
-import platesImg from "../assets/images/plates.png";
-import skilletImg from "../assets/images/skillet.png";
+import ProductCard from "./ProductCard";
 
-export default function ProductGrid() {
+interface Product {
+  id: string;
+  img: string;
+  title: string;
+  price: string;
+  category: string;
+}
+
+interface ProductGridProp {
+  products: Product[];
+}
+
+export default function ProductGrid({ products }: ProductGridProp) {
   return (
     <div className="product-grid">
-      <ProductCard
-        img={skilletImg}
-        title="Signature Cast Iron Skillet"
-        price="145,000"
-      />
-      <ProductCard
-        img={platesImg}
-        title="Hand-Glazed Ceramic Plate Set"
-        price="85,000"
-      />
-      <ProductCard
-        img={blenderImg}
-        title="Precision Power Blender"
-        price="290,000"
-      />
+      {products.map((product) => (
+        <ProductCard
+          key={product.id}
+          id={product.id}
+          img={product.img}
+          title={product.title}
+          price={product.price}
+        />
+      ))}
     </div>
   );
 }

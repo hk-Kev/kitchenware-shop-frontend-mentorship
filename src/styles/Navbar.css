@@ -9,6 +9,9 @@ div p {
 .logo-info {
   display: flex;
   align-items: center;
+  /* no blue link stuff */
+  text-decoration: none;
+  color: black;
 }
 #logo {
   height: 4em;

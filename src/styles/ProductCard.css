@@ -3,26 +3,60 @@
   display: flex;
   flex-direction: column;
   text-align: center;
+  /* kill the blue link stuff */
+  text-decoration: none;
+  color: #000000;
+}
+
+.product-img-wrap {
+  position: relative;
 }
 
 .product-img {
   min-height: 350px;
-  background-color: #e0e0e0;
+  background-color: #ffffff;
   border-radius: 25px;
   object-fit: cover;
   width: 100%;
+  display: block;
+}
+
+/* sleek black pill that says Add */
+.add-cart-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 0.5rem 1.25rem;
+  background-color: #000000;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: pointer;
+  /* hidden until hover on desktop */
+  opacity: 0;
+  /* smooth fade in */
+  transition: opacity 0.3s ease;
+}
+
+.product-card:hover .add-cart-btn {
+  opacity: 1;
 }
 .product-price {
   opacity: 0.5;
   font-size: medium;
 }
 .product-name {
-  margin-top: 0.5em;
+  margin-top: 0.5rem;
 }
 
 @media (max-width: 768px) {
-  /* Shorter image so single-column cards aren't excessively tall */
   .product-img {
-    min-height: 250px;
+    min-height: 150px;
+  }
+  /* no hover on touchscreens so just show it */
+  .add-cart-btn {
+    opacity: 1;
   }
 }

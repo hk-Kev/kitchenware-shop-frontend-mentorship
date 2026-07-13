@@ -1,14 +1,8 @@
-* {
-  font-family:
-    "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
-    "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
-}
 .hero-section {
-  border: 1px solid #e0e0e0;
+  border: 1px solid #000000;
   height: 400px;
-  background-color: #e0e0e0;
+  background-color: #ffffff;
   border-radius: 10px;
-  /* margin: 0 3em; */
   display: flex;
   flex-direction: column;
   align-items: end;
@@ -18,18 +12,18 @@
   background-repeat: no-repeat;
   background-position: center;
 }
-.hero-section div {
-  margin: 3em;
+.hero-content {
+  margin: 3rem;
 }
-#shop-btn {
+.shop-btn {
   text-decoration: none;
   color: white;
   border: 1px solid black;
-  padding: 0.5em 2em;
+  padding: 0.5rem 2rem;
   border-radius: 10px;
   background-color: black;
 }
-#shop-btn:hover {
+.shop-btn:hover {
   border: 2px solid white;
   background-color: white;
   color: black;
@@ -37,17 +31,15 @@
 }
 
 @media (max-width: 768px) {
-  /* Shorter hero so it doesn't dominate the small viewport */
   .hero-section {
     height: 260px;
     border-radius: 8px;
   }
-  /* Tighten the inner spacing that pushes the button off-edge */
-  .hero-section div {
-    margin: 1.5em;
+  .hero-content {
+    margin: 1.5rem;
   }
-  #shop-btn {
-    padding: 0.5em 1.5em;
-    font-size: 0.9em;
+  .shop-btn {
+    padding: 0.5rem 1.5rem;
+    font-size: 0.9rem;
   }
 }
