@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { mockProducts } from "../data/mockProducts";
 import "../styles/ProductDetail.css";
-import ProductCard from "../components/ProductCard";
+// import ProductCard from "../components/ProductCard";
 
 export default function ProductDetail() {
   //grabbing the id from the url
@@ -103,22 +103,12 @@ export default function ProductDetail() {
             <div className="pd-specs-head">Specifications</div>
             <table>
               <tbody>
-                <tr>
-                  <th>Material</th>
-                  <td>High-Carbon Stainless Steel</td>
-                </tr>
-                <tr>
-                  <th>Blade Length</th>
-                  <td>8 inches (20.3 cm)</td>
-                </tr>
-                <tr>
-                  <th>Weight</th>
-                  <td>260g</td>
-                </tr>
-                <tr>
-                  <th>Care</th>
-                  <td>Hand wash, dry immediately</td>
-                </tr>
+                {Object.entries(product.specs).map(([key, value]) => (
+                  <tr key={key}>
+                    <th>{key}</th>
+                    <td>{value as React.ReactNode}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
