@@ -1,19 +1,36 @@
 import { useState } from "react";
+import { useParams } from "react-router-dom";
+import { mockProducts } from "../data/mockProducts";
 import "../styles/ProductDetail.css";
-
-// 4 empty spots for now, real images come later
-const thumbs = [0, 1, 2, 3];
+import ProductCard from "../components/ProductCard";
 
 export default function ProductDetail() {
+  //grabbing the id from the url
+  const { id } = useParams();
+
+  //finding the exact item in our mouck data
+
+  const product = mockProducts.find((p) => p.id === id);
+
   // which thumbnail is picked
   const [activeImg, setActiveImg] = useState(0);
   // how many they wanna buy
   const [qty, setQty] = useState(1);
 
+  if (!product) {
+    return (
+      <div style={{ textAlign: "center", marginTop: "5rem" }}>
+        <h2>Product not found</h2>
+      </div>
+    );
+  }
+
   return (
     <div className="pd-page">
       {/* breadcrumb thing */}
-      <p className="pd-breadcrumb">Tools / Knives / Professional Chef's Knife</p>
+      <p className="pd-breadcrumb">
+        {product.category} / {product.subcategory} / {product.title}
+      </p>
 
       <div className="pd-layout">
         {/* left side, the pictures */}
@@ -22,10 +39,12 @@ export default function ProductDetail() {
           <div className="pd-main-img"></div>
 
           <div className="pd-thumbs">
-            {thumbs.map((i) => (
+            {product.images.map((img, i) => (
               <button
                 key={i}
-                className={"pd-thumb " + (activeImg === i ? "pd-thumb-active" : "")}
+                className={
+                  "pd-thumb " + (activeImg === i ? "pd-thumb-active" : "")
+                }
                 onClick={() => setActiveImg(i)}
               ></button>
             ))}
@@ -35,25 +54,27 @@ export default function ProductDetail() {
         {/* right side, all the info */}
         <div className="pd-info">
           <div className="pd-badges">
-            <span className="pd-badge">IN STOCK</span>
-            <span className="pd-badge">HIGH CARBON STEEL</span>
+            {product.inStock ? (
+              <span className="pd-badge">IN STOCK</span>
+            ) : (
+              <span className="pd-badge">HIGH CARBON STEEL</span>
+            )}
           </div>
 
-          <h1 className="pd-title">Professional Chef's Knife</h1>
-          <p className="pd-price">85,000 rwf</p>
+          <h1 className="pd-title">{product.title}</h1>
+          <p className="pd-price">{product.price}</p>
+          <div style={{ fontSize: "0.9rem", marginBottom: "1rem" }}>
+            Rating: {product.rating} / 5 ({product.reviewCount} reviews)
+          </div>
 
-          <p className="pd-desc">
-            The cornerstone of any kitchen setup. Forged from high-carbon
-            stainless steel for exceptional edge retention and durability. The
-            ergonomic handle provides balance and control for precise cutting,
-            chopping, and slicing.
-          </p>
+          <p className="pd-desc">{product.description}</p>
 
-          <ul className="pd-list">
+          {/* <ul className="pd-list">
+            
             <li>8-inch blade length</li>
             <li>Full tang construction</li>
             <li>Hand wash only</li>
-          </ul>
+          </ul> */}
 
           {/* qty picker + add to cart button */}
           <div className="pd-buy-row">
@@ -72,7 +93,9 @@ export default function ProductDetail() {
               </select>
             </div>
 
-            <button className="pd-cart-btn">Add to Cart</button>
+            <button className="pd-cart-btn" disabled={!product.inStock}>
+              {product.inStock ? "Add to Cart" : "Sold Out"}
+            </button>
           </div>
 
           {/* specs table */}
