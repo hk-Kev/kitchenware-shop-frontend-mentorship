@@ -39,7 +39,7 @@ export default function ProductDetail() {
           <div className="pd-main-img"></div>
 
           <div className="pd-thumbs">
-            {product.images.map((img, i) => (
+            {product.images.map((_, i) => (
               <button
                 key={i}
                 className={
