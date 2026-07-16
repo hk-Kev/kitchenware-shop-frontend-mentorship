@@ -1,0 +1,53 @@
+.catalog-container {
+  display: grid;
+  /* sidebar on the left, products fill the rest */
+  grid-template-columns: 220px 1fr;
+  gap: 2rem;
+  width: 80%;
+  margin: 2rem auto;
+}
+
+/* the filters box */
+.catalog-sidebar h2 {
+  margin-bottom: 1rem;
+  border-bottom: 2px solid black;
+  padding-bottom: 0.5rem;
+}
+
+/* little gap above the sort section so it isn't cramped */
+.sort-heading {
+  margin-top: 2rem;
+}
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+}
+/* keep the checkboxes black and white */
+.filter-row input {
+  accent-color: black;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+/* the product grid on the right */
+.catalog-grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+@media (max-width: 768px) {
+  /* stack into one column on mobile */
+  .catalog-container {
+    grid-template-columns: 1fr;
+    width: 90%;
+  }
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+}

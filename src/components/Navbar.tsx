@@ -20,23 +20,24 @@ export default function Navbar() {
           <p>KitchenBasics</p>
         </Link>
         <div className={`nav-links ${isMenuOpen ? "open" : ""}`}>
-          <a href="#" onClick={() => setIsMenuOpen(false)}>
+          <Link to="/products?category=Cookware" onClick={() => setIsMenuOpen(false)}>
             Cookware
-          </a>
-          <a href="#" onClick={() => setIsMenuOpen(false)}>
+          </Link>
+          <Link to="/products?category=Tableware" onClick={() => setIsMenuOpen(false)}>
             Tableware
-          </a>
-          <a href="#" onClick={() => setIsMenuOpen(false)}>
+          </Link>
+          <Link to="/products?category=Appliances" onClick={() => setIsMenuOpen(false)}>
             Appliances
-          </a>
+          </Link>
           <a href="#" onClick={() => setIsMenuOpen(false)}>
             About
           </a>
         </div>
         <div className="nav-actions">
-          <a href="#" id="cart-icon">
+          {/* link to cart */}
+          <Link to="/cart" id="cart-icon">
             <FontAwesomeIcon icon={faCartShopping} />
-          </a>
+          </Link>
           <button
             type="button"
             className="hamburger"

@@ -4,6 +4,16 @@ import { mockProducts } from "../data/mockProducts";
 import "../styles/ProductDetail.css";
 // import ProductCard from "../components/ProductCard";
 
+// shape of one thing in the cart
+interface CartItem {
+  id: string | number;
+  title: string;
+  price: string;
+  category?: string;
+  subcategory?: string;
+  cartQty: number;
+}
+
 export default function ProductDetail() {
   //grabbing the id from the url
   const { id } = useParams();
@@ -23,6 +33,37 @@ export default function ProductDetail() {
         <h2>Product not found</h2>
       </div>
     );
+  }
+
+  // runs when you hit Add to Cart
+  function addToCart() {
+    // safety check so typescript knows the product is really here
+    if (!product) return;
+
+    // grab whatever is already in local storage
+    const saved = localStorage.getItem("kitchenbasics_cart");
+    const cart: CartItem[] = saved ? JSON.parse(saved) : [];
+
+    // check if this product is already in the cart
+    const found = cart.find((item) => item.id === product.id);
+
+    if (found) {
+      // already there so just add the qty they picked
+      found.cartQty = found.cartQty + qty;
+    } else {
+      // brand new item, add it with the picked qty
+      cart.push({
+        id: product.id,
+        title: product.title,
+        price: product.price,
+        category: product.category,
+        subcategory: product.subcategory,
+        cartQty: qty,
+      });
+    }
+
+    // saving to local storage
+    localStorage.setItem("kitchenbasics_cart", JSON.stringify(cart));
   }
 
   return (
@@ -86,7 +127,11 @@ export default function ProductDetail() {
               </select>
             </div>
 
-            <button className="pd-cart-btn" disabled={!product.inStock}>
+            <button
+              className="pd-cart-btn"
+              disabled={!product.inStock}
+              onClick={addToCart}
+            >
               {product.inStock ? "Add to Cart" : "Sold Out"}
             </button>
           </div>

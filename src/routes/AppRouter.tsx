@@ -2,6 +2,9 @@ import { createBrowserRouter } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
 import Home from "../pages/Home";
 import ProductDetail from "../pages/ProductDetail";
+import Cart from "../pages/Cart";
+import Catalog from "../pages/Catalog";
+import Checkout from "../pages/Checkout";
 
 export const router = createBrowserRouter([
   {
@@ -14,7 +17,7 @@ export const router = createBrowserRouter([
       },
       {
         path: "products",
-        element: <div>Products Page Placeholder</div>,
+        element: <Catalog />,
       },
       {
         path: "products/:id",
@@ -22,11 +25,11 @@ export const router = createBrowserRouter([
       },
       {
         path: "cart",
-        element: <div>Cart Page Placeholder</div>,
+        element: <Cart />,
       },
       {
         path: "checkout",
-        element: <div>Checkout Page Placeholder</div>,
+        element: <Checkout />,
       },
       {
         path: "login",
