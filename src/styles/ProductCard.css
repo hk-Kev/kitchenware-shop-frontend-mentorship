@@ -8,8 +8,23 @@
   color: #000000;
 }
 
+/* the inner links, keep them black with no underline */
+.product-link,
+.product-rating {
+  text-decoration: none;
+  color: #000000;
+}
+
+/* rating sits at the bottom, a touch smaller */
+.product-rating {
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
 .product-img-wrap {
   position: relative;
+  /* it's a link now so make it behave like a block */
+  display: block;
 }
 
 .product-img {
@@ -19,6 +34,11 @@
   object-fit: cover;
   width: 100%;
   display: block;
+}
+
+/* plain gray box when there's no real image */
+.product-img-fallback {
+  background-color: #f5f5f5;
 }
 
 /* sleek black pill that says Add */

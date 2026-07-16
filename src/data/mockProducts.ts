@@ -1,3 +1,8 @@
+// real product photos we actually have
+import skilletImg from "../assets/images/skillet.png";
+import platesImg from "../assets/images/plates.png";
+import blenderImg from "../assets/images/blender.png";
+
 export interface Product {
   id: string;
   title: string;
@@ -25,7 +30,7 @@ export const mockProducts: Product[] = [
     rating: 4.8,
     reviewCount: 112,
     images: [
-      "/placeholder1.jpg",
+      skilletImg,
       "/placeholder2.jpg",
       "/placeholder3.jpg",
       "/placeholder4.jpg",
@@ -150,7 +155,7 @@ export const mockProducts: Product[] = [
     rating: 4.9,
     reviewCount: 138,
     images: [
-      "/placeholder1.jpg",
+      platesImg,
       "/placeholder2.jpg",
       "/placeholder3.jpg",
       "/placeholder4.jpg",
@@ -275,7 +280,7 @@ export const mockProducts: Product[] = [
     rating: 4.9,
     reviewCount: 201,
     images: [
-      "/placeholder1.jpg",
+      blenderImg,
       "/placeholder2.jpg",
       "/placeholder3.jpg",
       "/placeholder4.jpg",

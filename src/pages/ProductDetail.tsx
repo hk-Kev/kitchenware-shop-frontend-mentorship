@@ -1,8 +1,19 @@
-import { useState } from "react";
-import { useParams } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { useParams, useLocation } from "react-router-dom";
 import { mockProducts } from "../data/mockProducts";
 import "../styles/ProductDetail.css";
 // import ProductCard from "../components/ProductCard";
+
+// rendering stars for the detail page, rounds to the nearest whole number
+function renderStars(rating: number) {
+  const filled = Math.round(rating);
+  let stars = "";
+  for (let i = 0; i < 5; i++) {
+    // fill in the star if we're still under the rating, otherwise empty
+    stars = stars + (i < filled ? "★" : "☆");
+  }
+  return stars;
+}
 
 // shape of one thing in the cart
 interface CartItem {
@@ -26,6 +37,16 @@ export default function ProductDetail() {
   const [activeImg, setActiveImg] = useState(0);
   // how many they wanna buy
   const [qty, setQty] = useState(1);
+
+  // reading the url so we can check the hash
+  const location = useLocation();
+
+  // jumping to the reviews section if the url ends with #reviews
+  useEffect(() => {
+    if (location.hash === "#reviews") {
+      document.getElementById("reviews")?.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [location]);
 
   if (!product) {
     return (
@@ -104,8 +125,10 @@ export default function ProductDetail() {
 
           <h1 className="pd-title">{product.title}</h1>
           <p className="pd-price">{product.price}</p>
-          <div style={{ fontSize: "0.9rem", marginBottom: "1rem" }}>
-            Rating: {product.rating} / 5 ({product.reviewCount} reviews)
+          {/* customer reviews section, we scroll here on #reviews */}
+          <div id="reviews" style={{ fontSize: "0.9rem", marginBottom: "1rem" }}>
+            <h2 style={{ fontSize: "1rem" }}>Customer Reviews</h2>
+            {renderStars(product.rating)} ({product.reviewCount} reviews)
           </div>
 
           <p className="pd-desc">{product.description}</p>

@@ -6,6 +6,20 @@ interface ProductCardProp {
   img: string;
   title: string;
   price: string;
+  // optional so the home grid can skip them
+  rating?: number;
+  reviewCount?: number;
+}
+
+// figuring out how many stars to show, rounds to the nearest whole number
+function renderStars(rating: number) {
+  const filled = Math.round(rating);
+  let stars = "";
+  for (let i = 0; i < 5; i++) {
+    // fill in the star if we're still under the rating, otherwise empty
+    stars = stars + (i < filled ? "★" : "☆");
+  }
+  return stars;
 }
 
 // shape of one thing in the cart
@@ -24,7 +38,12 @@ export default function ProductCard({
   img,
   title,
   price,
+  rating,
+  reviewCount,
 }: ProductCardProp) {
+  // treat missing or placeholder images as no image
+  const isPlaceholder = !img || img.includes("placeholder");
+
   // runs when you click Add
   function addToCart() {
     // grab whatever is already in local storage
@@ -47,10 +66,25 @@ export default function ProductCard({
   }
 
   return (
-    // link stuff, sends you to the product page
-    <Link to={`/products/${id}`} className="product-card">
-      <div className="product-img-wrap">
-        <img src={img} alt={title} className="product-img" />
+    // don't nest links, so the card is just a div now
+    <div className="product-card">
+      {/* image links to the product page */}
+      <Link to={`/products/${id}`} className="product-img-wrap">
+        {/* image fallback: placeholders show a plain gray box instead of a broken image */}
+        {isPlaceholder ? (
+          <div className="product-img product-img-fallback" />
+        ) : (
+          <img
+            src={img}
+            alt={title}
+            className="product-img"
+            // if the real image fails to load, swap in the gray box
+            onError={(e) => {
+              e.currentTarget.classList.add("product-img-fallback");
+              e.currentTarget.removeAttribute("src");
+            }}
+          />
+        )}
         {/* add to cart button, sits in the corner of the image */}
         <button
           className="add-cart-btn"
@@ -63,9 +97,18 @@ export default function ProductCard({
         >
           Add
         </button>
-      </div>
-      <h3 className="product-name">{title}</h3>
+      </Link>
+      {/* title also links to the product page */}
+      <Link to={`/products/${id}`} className="product-link">
+        <h3 className="product-name">{title}</h3>
+      </Link>
       <p className="product-price">{price} rwf</p>
-    </Link>
+      {/* rating jumps straight to the reviews section, only if we have it */}
+      {rating && (
+        <Link to={`/products/${id}#reviews`} className="product-rating">
+          {renderStars(rating)} ({reviewCount})
+        </Link>
+      )}
+    </div>
   );
 }

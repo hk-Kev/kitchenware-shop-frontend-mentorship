@@ -106,6 +106,8 @@ export default function Catalog() {
             img={product.images[0]}
             title={product.title}
             price={product.price}
+            rating={product.rating}
+            reviewCount={product.reviewCount}
           />
         ))}
       </section>
