@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "../styles/SignIn.css";
 
@@ -19,6 +19,13 @@ const fakeUsers = [
 export default function SignIn() {
   // so we can send them home after they log in
   const navigate = useNavigate();
+
+  // bouncing logged in users away from the sign in page
+  useEffect(() => {
+    if (localStorage.getItem("kitchenbasics_user")) {
+      navigate("/account");
+    }
+  }, [navigate]);
 
   // keeping the form fields in state
   const [email, setEmail] = useState("");

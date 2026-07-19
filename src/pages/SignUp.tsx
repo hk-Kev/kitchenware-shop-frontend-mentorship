@@ -1,10 +1,17 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "../styles/SignUp.css";
 
 export default function SignUp() {
   // so we can bounce them to the sign in page after
   const navigate = useNavigate();
+
+  // bouncing logged in users away from the sign up page
+  useEffect(() => {
+    if (localStorage.getItem("kitchenbasics_user")) {
+      navigate("/account");
+    }
+  }, [navigate]);
 
   // holding the form fields
   const [name, setName] = useState("");

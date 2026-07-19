@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/AccountSettings.css";
 
@@ -15,6 +16,17 @@ export default function AccountSettings() {
     return null;
   }
 
+  // form fields pre-filled from the saved user (name might be empty)
+  const [name, setName] = useState(user.name || "");
+  const [email, setEmail] = useState(user.email || "");
+
+  // saving new profile details back into local storage
+  function handleSave() {
+    const updatedUser = { ...user, name: name, email: email };
+    localStorage.setItem("kitchenbasics_user", JSON.stringify(updatedUser));
+    alert("Profile updated");
+  }
+
   // clears local storage and sends them back home
   function handleLogout() {
     localStorage.removeItem("kitchenbasics_user");
@@ -26,50 +38,42 @@ export default function AccountSettings() {
       <div className="account-container">
         <h1 className="account-title">Account Settings</h1>
 
-        {/* profile section, shows who is logged in */}
+        {/* profile section, now an editable form pre-filled from local storage */}
         <section className="account-box">
           <h2 className="account-box-title">Profile</h2>
           <div className="account-fields">
             <div className="account-field">
-              <span className="account-label">Email Address</span>
-              <span className="account-value">{user.email}</span>
+              <label className="account-label" htmlFor="name">
+                Name
+              </label>
+              <input
+                id="name"
+                type="text"
+                className="account-input"
+                placeholder="Your name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
+            </div>
+            <div className="account-field">
+              <label className="account-label" htmlFor="email">
+                Email Address
+              </label>
+              <input
+                id="email"
+                type="email"
+                className="account-input"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
             </div>
             <div className="account-field">
               <span className="account-label">Role</span>
               <span className="account-value">{user.role}</span>
             </div>
           </div>
-        </section>
-
-        {/* update profile section, just the form fields from the template */}
-        <section className="account-box">
-          <h2 className="account-box-title">Update Profile</h2>
-          <div className="account-fields">
-            <div className="account-field">
-              <label className="account-label" htmlFor="displayName">
-                Display Name
-              </label>
-              <input
-                id="displayName"
-                type="text"
-                className="account-input"
-                placeholder="Your name"
-              />
-            </div>
-            <div className="account-field">
-              <label className="account-label" htmlFor="emailAddr">
-                Email Address
-              </label>
-              <input
-                id="emailAddr"
-                type="email"
-                className="account-input"
-                defaultValue={user.email}
-              />
-            </div>
-          </div>
           <div className="account-actions">
-            <button type="button" className="account-button">
+            <button type="button" className="account-button" onClick={handleSave}>
               Save Changes
             </button>
           </div>

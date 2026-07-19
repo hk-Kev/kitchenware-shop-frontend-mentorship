@@ -61,6 +61,13 @@
   font-size: 1em;
   color: #000000;
   background: #ffffff;
+  /* square corners to keep the strict minimalist look */
+  border-radius: 0;
+}
+/* keep placeholder text black instead of the browser default gray */
+.account-input::placeholder {
+  color: #000000;
+  opacity: 1;
 }
 .account-input:focus {
   outline: none;
