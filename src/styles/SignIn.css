@@ -1,0 +1,157 @@
+/* whole page, centre the card */
+.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  padding: 2em 1em;
+  background: #ffffff;
+  color: #000000;
+}
+
+/* the two column card */
+.auth-card {
+  display: flex;
+  width: 100%;
+  max-width: 960px;
+  border: 2px solid #000000;
+  overflow: hidden;
+}
+
+/* left side with the benefits list */
+.auth-benefits {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3em;
+  /* keep it strictly black and white, so black panel with white text */
+  background: #000000;
+  color: #ffffff;
+  border-right: 2px solid #000000;
+}
+.auth-benefits h1 {
+  font-size: 2em;
+  line-height: 1.2;
+  margin-bottom: 0.75em;
+}
+.auth-subtext {
+  font-size: 1em;
+  line-height: 1.5;
+  margin-bottom: 1.5em;
+}
+.auth-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75em;
+}
+.auth-list li {
+  font-weight: bold;
+  /* little marker made out of a border so we don't need any icons */
+  padding-left: 1em;
+  position: relative;
+}
+.auth-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 0.4em;
+  height: 0.4em;
+  background: #ffffff;
+}
+
+/* right side, the form */
+.auth-form-side {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3em;
+  background: #ffffff;
+}
+.auth-form-inner {
+  width: 100%;
+  max-width: 340px;
+}
+.auth-form-inner h2 {
+  font-size: 1.5em;
+  margin-bottom: 0.25em;
+}
+.auth-form-subtext {
+  margin-bottom: 1.5em;
+}
+
+/* the form itself, stack the fields */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+}
+.auth-label {
+  font-weight: bold;
+  margin-bottom: 0.4em;
+}
+.auth-input {
+  border: 2px solid #000000;
+  padding: 0.6em;
+  margin-bottom: 1em;
+  font-size: 1em;
+  color: #000000;
+  background: #ffffff;
+}
+.auth-input:focus {
+  outline: none;
+  /* thicker black outline on focus, still no colour */
+  box-shadow: 0 0 0 1px #000000 inset;
+}
+
+/* the main black button */
+.auth-button {
+  background: #000000;
+  color: #ffffff;
+  border: 2px solid #000000;
+  padding: 0.75em;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 0.5em;
+}
+.auth-button:hover {
+  /* flip to white on hover, still black and white only */
+  background: #ffffff;
+  color: #000000;
+}
+
+/* red-free error, just bold black text */
+.auth-error {
+  font-weight: bold;
+  margin-bottom: 1em;
+}
+
+/* the little link under the form */
+.auth-switch {
+  margin-top: 1.5em;
+  text-align: center;
+}
+.auth-switch a {
+  color: #000000;
+  font-weight: bold;
+}
+
+/* stack the columns on small screens */
+@media (max-width: 768px) {
+  .auth-card {
+    flex-direction: column;
+  }
+  .auth-benefits {
+    border-right: none;
+    border-bottom: 2px solid #000000;
+  }
+  .auth-benefits,
+  .auth-form-side {
+    padding: 2em;
+  }
+}

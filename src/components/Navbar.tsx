@@ -11,6 +11,10 @@ import "../styles/Navbar.css";
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  // grab the logged in user out of local storage, null if nobody is logged in
+  const savedUser = localStorage.getItem("kitchenbasics_user");
+  const user = savedUser ? JSON.parse(savedUser) : null;
+
   return (
     <nav>
       <div className="nav-content">
@@ -37,6 +41,10 @@ export default function Navbar() {
           {/* link to cart */}
           <Link to="/cart" id="cart-icon">
             <FontAwesomeIcon icon={faCartShopping} />
+          </Link>
+          {/* profile icon routing, account if logged in, otherwise sign in */}
+          <Link to={user ? "/account" : "/signin"} id="profile-icon">
+            <span className="material-symbols-outlined">person</span>
           </Link>
           <button
             type="button"

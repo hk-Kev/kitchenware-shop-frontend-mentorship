@@ -1,0 +1,116 @@
+/* whole page wrapper, keep it centred and black and white */
+.account-page {
+  display: flex;
+  justify-content: center;
+  padding: 3em 1em;
+  background: #ffffff;
+  color: #000000;
+}
+
+/* the single column of boxes down the middle */
+.account-container {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+}
+
+.account-title {
+  font-size: 2em;
+  margin-bottom: 0.25em;
+}
+
+/* each settings card, black border no gray */
+.account-box {
+  border: 2px solid #000000;
+  background: #ffffff;
+  padding: 1.5em;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+.account-box-title {
+  font-size: 1.25em;
+  border-bottom: 2px solid #000000;
+  padding-bottom: 0.5em;
+}
+
+/* the stacked fields inside a box */
+.account-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+.account-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+}
+.account-label {
+  font-weight: bold;
+}
+/* read only values in the profile section */
+.account-value {
+  font-size: 1em;
+}
+
+.account-input {
+  border: 2px solid #000000;
+  padding: 0.6em;
+  font-size: 1em;
+  color: #000000;
+  background: #ffffff;
+}
+.account-input:focus {
+  outline: none;
+  /* thicker black outline on focus, still no colour */
+  box-shadow: 0 0 0 1px #000000 inset;
+}
+
+/* push the button to the right side of the box */
+.account-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* the black buttons, flip to white on hover */
+.account-button {
+  background: #000000;
+  color: #ffffff;
+  border: 2px solid #000000;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+}
+.account-button:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* logout button, full width black bar at the bottom */
+.account-logout {
+  background: #000000;
+  color: #ffffff;
+  border: 2px solid #000000;
+  padding: 0.75em;
+  font-size: 1em;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+}
+.account-logout:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* stack everything into one column on small screens */
+@media (max-width: 768px) {
+  .account-actions {
+    justify-content: stretch;
+  }
+  .account-button {
+    width: 100%;
+  }
+}

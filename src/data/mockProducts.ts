@@ -3,6 +3,10 @@ import skilletImg from "../assets/images/skillet.png";
 import platesImg from "../assets/images/plates.png";
 import blenderImg from "../assets/images/blender.png";
 
+// grabbing the extra gallery shots from unsplash so the pages aren't empty
+// same size + quality on all of them to keep it consistent
+const u = (id: string) => `https://images.unsplash.com/photo-${id}?w=500&q=80`;
+
 export interface Product {
   id: string;
   title: string;
@@ -31,10 +35,10 @@ export const mockProducts: Product[] = [
     reviewCount: 112,
     images: [
       skilletImg,
-      "/placeholder2.jpg",
-      "/placeholder3.jpg",
-      "/placeholder4.jpg",
-      "/placeholder5.jpg",
+      u("1544025162-d76694265947"),
+      u("1574269909862-7e1d70bb8078"),
+      u("1556910103-1c02745aae4d"),
+      u("1466637574441-749b8f19452f"),
     ],
     specs: {
       Material: "Cast Iron",
@@ -55,11 +59,11 @@ export const mockProducts: Product[] = [
     rating: 4.6,
     reviewCount: 87,
     images: [
-      "/placeholder1.jpg",
-      "/placeholder2.jpg",
-      "/placeholder3.jpg",
-      "/placeholder4.jpg",
-      "/placeholder5.jpg",
+      u("1585237017125-24baf8d7406f"),
+      u("1556909114-f6e7ad7d3136"),
+      u("1584990347449-a2d4c2c9e6e6"),
+      u("1466637574441-749b8f19452f"),
+      u("1556910103-1c02745aae4d"),
     ],
     specs: {
       Material: "Stainless Steel",
@@ -80,11 +84,11 @@ export const mockProducts: Product[] = [
     rating: 4.3,
     reviewCount: 54,
     images: [
-      "/placeholder1.jpg",
-      "/placeholder2.jpg",
-      "/placeholder3.jpg",
-      "/placeholder4.jpg",
-      "/placeholder5.jpg",
+      u("1574269909862-7e1d70bb8078"),
+      u("1544025162-d76694265947"),
+      u("1556909114-f6e7ad7d3136"),
+      u("1466637574441-749b8f19452f"),
+      u("1556910103-1c02745aae4d"),
     ],
     specs: {
       Material: "Aluminium",
@@ -105,11 +109,11 @@ export const mockProducts: Product[] = [
     rating: 4.7,
     reviewCount: 63,
     images: [
-      "/placeholder1.jpg",
-      "/placeholder2.jpg",
-      "/placeholder3.jpg",
-      "/placeholder4.jpg",
-      "/placeholder5.jpg",
+      u("1509440159596-0249088772ff"),
+      u("1586444248902-2f64eddc13df"),
+      u("1556909114-f6e7ad7d3136"),
+      u("1466637574441-749b8f19452f"),
+      u("1556910103-1c02745aae4d"),
     ],
     specs: {
       Material: "Carbon Steel",
@@ -130,11 +134,11 @@ export const mockProducts: Product[] = [
     rating: 4.5,
     reviewCount: 41,
     images: [
-      "/placeholder1.jpg",
-      "/placeholder2.jpg",
-      "/placeholder3.jpg",
-      "/placeholder4.jpg",
-      "/placeholder5.jpg",
+      u("1607478900766-efe13248b125"),
+      u("1509440159596-0249088772ff"),
+      u("1586444248902-2f64eddc13df"),
+      u("1466637574441-749b8f19452f"),
+      u("1556910103-1c02745aae4d"),
     ],
     specs: {
       Material: "Carbon Steel",
@@ -156,10 +160,10 @@ export const mockProducts: Product[] = [
     reviewCount: 138,
     images: [
       platesImg,
-      "/placeholder2.jpg",
-      "/placeholder3.jpg",
-      "/placeholder4.jpg",
-      "/placeholder5.jpg",
+      u("1578985545062-69928b1d9587"),
+      u("1610701596007-11502861dcfa"),
+      u("1556909114-f6e7ad7d3136"),
+      u("1583947215259-38e31be8751f"),
     ],
     specs: {
       Material: "Stoneware",
@@ -180,11 +184,11 @@ export const mockProducts: Product[] = [
     rating: 4.6,
     reviewCount: 76,
     images: [
-      "/placeholder1.jpg",
-      "/placeholder2.jpg",
-      "/placeholder3.jpg",
-      "/placeholder4.jpg",
-      "/placeholder5.jpg",
+      u("1578985545062-69928b1d9587"),
+      u("1610701596007-11502861dcfa"),
+      u("1583947215259-38e31be8751f"),
+      u("1556909114-f6e7ad7d3136"),
+      u("1466637574441-749b8f19452f"),
     ],
     specs: {
       Material: "Porcelain",
@@ -205,11 +209,11 @@ export const mockProducts: Product[] = [
     rating: 4.4,
     reviewCount: 59,
     images: [
-      "/placeholder1.jpg",
-      "/placeholder2.jpg",
-      "/placeholder3.jpg",
-      "/placeholder4.jpg",
-      "/placeholder5.jpg",
+      u("1481833761820-0509d3217039"),
+      u("1514228742587-6b1558fcca3d"),
+      u("1495474472287-4d71bcdd2085"),
+      u("1583947215259-38e31be8751f"),
+      u("1556909114-f6e7ad7d3136"),
     ],
     specs: {
       Material: "Stoneware",
@@ -230,11 +234,11 @@ export const mockProducts: Product[] = [
     rating: 4.8,
     reviewCount: 94,
     images: [
-      "/placeholder1.jpg",
-      "/placeholder2.jpg",
-      "/placeholder3.jpg",
-      "/placeholder4.jpg",
-      "/placeholder5.jpg",
+      u("1590794056226-79ef3a8147e1"),
+      u("1556909114-f6e7ad7d3136"),
+      u("1583947215259-38e31be8751f"),
+      u("1578985545062-69928b1d9587"),
+      u("1466637574441-749b8f19452f"),
     ],
     specs: {
       Material: "Stainless Steel",
@@ -255,11 +259,11 @@ export const mockProducts: Product[] = [
     rating: 4.7,
     reviewCount: 108,
     images: [
-      "/placeholder1.jpg",
-      "/placeholder2.jpg",
-      "/placeholder3.jpg",
-      "/placeholder4.jpg",
-      "/placeholder5.jpg",
+      u("1593618998160-e34014e67546"),
+      u("1566454419290-57a0589c9b17"),
+      u("1466637574441-749b8f19452f"),
+      u("1556910103-1c02745aae4d"),
+      u("1556909114-f6e7ad7d3136"),
     ],
     specs: {
       Material: "Stainless Steel",
@@ -281,10 +285,10 @@ export const mockProducts: Product[] = [
     reviewCount: 201,
     images: [
       blenderImg,
-      "/placeholder2.jpg",
-      "/placeholder3.jpg",
-      "/placeholder4.jpg",
-      "/placeholder5.jpg",
+      u("1570222094114-d054a817e56b"),
+      u("1585515320310-259814833e62"),
+      u("1522770179533-24471fcdba45"),
+      u("1556910103-1c02745aae4d"),
     ],
     specs: {
       Power: "1200 W",
@@ -305,11 +309,11 @@ export const mockProducts: Product[] = [
     rating: 4.5,
     reviewCount: 88,
     images: [
-      "/placeholder1.jpg",
-      "/placeholder2.jpg",
-      "/placeholder3.jpg",
-      "/placeholder4.jpg",
-      "/placeholder5.jpg",
+      u("1585515320310-259814833e62"),
+      u("1522770179533-24471fcdba45"),
+      u("1570222094114-d054a817e56b"),
+      u("1556910103-1c02745aae4d"),
+      u("1466637574441-749b8f19452f"),
     ],
     specs: {
       Power: "1500 W",
@@ -330,11 +334,11 @@ export const mockProducts: Product[] = [
     rating: 4.4,
     reviewCount: 73,
     images: [
-      "/placeholder1.jpg",
-      "/placeholder2.jpg",
-      "/placeholder3.jpg",
-      "/placeholder4.jpg",
-      "/placeholder5.jpg",
+      u("1495474472287-4d71bcdd2085"),
+      u("1517668808822-9ebb02f2a0e6"),
+      u("1522770179533-24471fcdba45"),
+      u("1556910103-1c02745aae4d"),
+      u("1466637574441-749b8f19452f"),
     ],
     specs: {
       Power: "900 W",
@@ -355,11 +359,11 @@ export const mockProducts: Product[] = [
     rating: 4.8,
     reviewCount: 156,
     images: [
-      "/placeholder1.jpg",
-      "/placeholder2.jpg",
-      "/placeholder3.jpg",
-      "/placeholder4.jpg",
-      "/placeholder5.jpg",
+      u("1626074353765-517a681e40be"),
+      u("1585515320310-259814833e62"),
+      u("1522770179533-24471fcdba45"),
+      u("1556910103-1c02745aae4d"),
+      u("1466637574441-749b8f19452f"),
     ],
     specs: {
       Power: "1700 W",
@@ -380,11 +384,11 @@ export const mockProducts: Product[] = [
     rating: 4.9,
     reviewCount: 187,
     images: [
-      "/placeholder1.jpg",
-      "/placeholder2.jpg",
-      "/placeholder3.jpg",
-      "/placeholder4.jpg",
-      "/placeholder5.jpg",
+      u("1578020190125-f4f7c18bc9cb"),
+      u("1570222094114-d054a817e56b"),
+      u("1522770179533-24471fcdba45"),
+      u("1556910103-1c02745aae4d"),
+      u("1466637574441-749b8f19452f"),
     ],
     specs: {
       Power: "1000 W",

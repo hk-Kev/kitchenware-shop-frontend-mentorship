@@ -5,6 +5,9 @@ import ProductDetail from "../pages/ProductDetail";
 import Cart from "../pages/Cart";
 import Catalog from "../pages/Catalog";
 import Checkout from "../pages/Checkout";
+import SignIn from "../pages/SignIn";
+import SignUp from "../pages/SignUp";
+import AccountSettings from "../pages/AccountSettings";
 
 export const router = createBrowserRouter([
   {
@@ -32,12 +35,16 @@ export const router = createBrowserRouter([
         element: <Checkout />,
       },
       {
-        path: "login",
-        element: <div>Login Page Placeholder</div>,
+        path: "signin",
+        element: <SignIn />,
       },
       {
-        path: "register",
-        element: <div>Register Page Placeholder</div>,
+        path: "signup",
+        element: <SignUp />,
+      },
+      {
+        path: "account",
+        element: <AccountSettings />,
       },
       {
         path: "dashboard",

@@ -1,0 +1,2 @@
+/* sign up uses the exact same look as sign in, so just borrow those styles */
+@import "./SignIn.css";
