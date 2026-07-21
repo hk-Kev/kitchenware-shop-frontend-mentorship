@@ -37,7 +37,7 @@ export default function Checkout() {
   // runs when they hit Place Order
   function placeOrder() {
     localStorage.removeItem("kitchenbasics_cart");
-    alert("Order placed successfully!");
+    // alert("Order placed successfully!");
     navigate("/");
   }
 

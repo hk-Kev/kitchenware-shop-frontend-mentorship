@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "../styles/SignIn.css";
 
-// fake database, just two accounts hardcoded for now
 const fakeUsers = [
   {
     email: "admin@kitchenbasics.com",
@@ -17,39 +16,31 @@ const fakeUsers = [
 ];
 
 export default function SignIn() {
-  // so we can send them home after they log in
   const navigate = useNavigate();
 
-  // bouncing logged in users away from the sign in page
   useEffect(() => {
     if (localStorage.getItem("kitchenbasics_user")) {
       navigate("/account");
     }
   }, [navigate]);
 
-  // keeping the form fields in state
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  // error message to show if login fails
   const [error, setError] = useState("");
 
-  // runs when they hit the Sign In button
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
-    // fake database check, look for a matching account
     const found = fakeUsers.find(
-      (u) => u.email === email && u.password === password
+      (u) => u.email === email && u.password === password,
     );
 
     if (found) {
-      // save the logged in user so the navbar knows about it
       const user = { email: found.email, role: found.role };
       localStorage.setItem("kitchenbasics_user", JSON.stringify(user));
-      alert("Login successful");
+      // alert("Login successful");
       navigate("/");
     } else {
-      // no match, show the error
       setError("Invalid email or password. Please try again.");
     }
   }
