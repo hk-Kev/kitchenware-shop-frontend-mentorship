@@ -8,6 +8,7 @@ import Checkout from "../pages/Checkout";
 import SignIn from "../pages/SignIn";
 import SignUp from "../pages/SignUp";
 import AccountSettings from "../pages/AccountSettings";
+import OrderSuccess from "../pages/OrderSuccess";
 
 export const router = createBrowserRouter([
   {
@@ -33,6 +34,10 @@ export const router = createBrowserRouter([
       {
         path: "checkout",
         element: <Checkout />,
+      },
+      {
+        path: "success",
+        element: <OrderSuccess />,
       },
       {
         path: "signin",

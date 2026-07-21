@@ -13,7 +13,7 @@ interface CartItem {
 }
 
 export default function Checkout() {
-  // so we can send them home after they order
+  // so we can send them to the success page after they order
   const navigate = useNavigate();
 
   // grab the cart out of local storage, empty list if nothing is there
@@ -36,9 +36,10 @@ export default function Checkout() {
 
   // runs when they hit Place Order
   function placeOrder() {
+    // empty the cart out of local storage
     localStorage.removeItem("kitchenbasics_cart");
-    // alert("Order placed successfully!");
-    navigate("/");
+    // sending them to the success page
+    navigate("/success");
   }
 
   return (

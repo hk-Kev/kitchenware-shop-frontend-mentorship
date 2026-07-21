@@ -1,0 +1,164 @@
+/* the whole page, centered and capped so it doesn't stretch forever */
+.success-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* the "thank you" header block up top */
+.success-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.success-check {
+  font-size: 3rem;
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+
+.success-title {
+  font-size: 2rem;
+  margin: 0 0 0.5rem;
+  color: #000;
+}
+
+.success-subtitle {
+  font-size: 1rem;
+  color: #000;
+  margin: 0;
+}
+
+/* --- the receipt box --- */
+.receipt-box {
+  width: 100%;
+  max-width: 600px;
+  border: 1px solid #000;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-sizing: border-box;
+}
+
+/* order number + date at the top of the receipt */
+.receipt-meta {
+  border-bottom: 1px solid #000;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.receipt-order-number {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.receipt-date {
+  font-size: 0.8rem;
+  margin: 0.25rem 0 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* the list of items they bought */
+.receipt-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.receipt-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* little square placeholder for the product image */
+.receipt-item-thumb {
+  width: 48px;
+  height: 48px;
+  border: 1px solid #000;
+  flex-shrink: 0;
+}
+
+.receipt-item-info {
+  flex-grow: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.receipt-item-name {
+  display: block;
+  font-weight: 500;
+}
+
+.receipt-item-qty {
+  display: block;
+  font-size: 0.8rem;
+  margin-top: 0.15rem;
+}
+
+/* --- the subtotal / shipping / total summary --- */
+.receipt-summary {
+  border-top: 1px solid #000;
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.receipt-summary-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.receipt-summary-total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  font-size: 1.1rem;
+  border-top: 1px solid #000;
+  padding-top: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+/* --- buttons at the bottom --- */
+.success-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 400px;
+}
+
+.continue-btn {
+  width: 100%;
+  background-color: #000;
+  color: #fff;
+  border: none;
+  padding: 1rem;
+  font-size: 1rem;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  box-sizing: border-box;
+}
+
+.continue-btn:hover {
+  opacity: 0.8;
+}
+
+/* stack everything into one column on phones */
+@media (max-width: 768px) {
+  .success-page {
+    padding: 2rem 1rem;
+  }
+
+  .success-actions {
+    flex-direction: column;
+  }
+}
