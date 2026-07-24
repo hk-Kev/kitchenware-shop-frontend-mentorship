@@ -36,10 +36,10 @@ export default function Checkout() {
 
   // runs when they hit Place Order
   function placeOrder() {
-    // empty the cart out of local storage
+    // passing the cart data before we delete it
+    navigate("/success", { state: { purchasedItems: cartItems, subtotal, total } });
+    // now empty the cart out of local storage
     localStorage.removeItem("kitchenbasics_cart");
-    // sending them to the success page
-    navigate("/success");
   }
 
   return (

@@ -19,8 +19,15 @@ export default function SignIn() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (localStorage.getItem("kitchenbasics_user")) {
-      navigate("/account");
+    const savedUser = localStorage.getItem("kitchenbasics_user");
+    if (savedUser) {
+      const user = JSON.parse(savedUser);
+      // admins go straight to the panel, everyone else to their account
+      if (user.role === "admin") {
+        navigate("/admin/add-product");
+      } else {
+        navigate("/account");
+      }
     }
   }, [navigate]);
 
@@ -39,7 +46,12 @@ export default function SignIn() {
       const user = { email: found.email, role: found.role };
       localStorage.setItem("kitchenbasics_user", JSON.stringify(user));
       // alert("Login successful");
-      navigate("/");
+      // sending admins straight to the panel
+      if (found.role === "admin") {
+        navigate("/admin/add-product");
+      } else {
+        navigate("/");
+      }
     } else {
       setError("Invalid email or password. Please try again.");
     }

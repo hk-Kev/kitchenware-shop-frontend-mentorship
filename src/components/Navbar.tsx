@@ -42,8 +42,17 @@ export default function Navbar() {
           <Link to="/cart" id="cart-icon">
             <FontAwesomeIcon icon={faCartShopping} />
           </Link>
-          {/* profile icon routing, account if logged in, otherwise sign in */}
-          <Link to={user ? "/account" : "/signin"} id="profile-icon">
+          {/* profile icon routing, admins to the panel, users to account, otherwise sign in */}
+          <Link
+            to={
+              user
+                ? user.role === "admin"
+                  ? "/admin/add-product"
+                  : "/account"
+                : "/signin"
+            }
+            id="profile-icon"
+          >
             <span className="material-symbols-outlined">person</span>
           </Link>
           <button

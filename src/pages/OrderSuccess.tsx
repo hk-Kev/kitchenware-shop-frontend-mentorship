@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import "../styles/OrderSuccess.css";
 
 // making a fake order number like "#KB-4821"
@@ -12,6 +12,31 @@ function makeOrderNumber() {
 export default function OrderSuccess() {
   // only build the order number once so it doesn't change on re-render
   const [orderNumber] = useState(makeOrderNumber);
+
+  // grab the order data we passed in from the checkout page
+  const location = useLocation();
+  const { purchasedItems, subtotal, total } = location.state || {};
+
+  // checking if they refreshed the page (no data got passed in)
+  if (!purchasedItems) {
+    return (
+      <main className="success-page">
+        <div className="success-header">
+          <div className="success-check">✓</div>
+          <h1 className="success-title">Thank you for your order!</h1>
+        </div>
+
+        <div className="success-actions">
+          <Link to="/products" className="continue-btn">
+            Continue Shopping
+          </Link>
+        </div>
+      </main>
+    );
+  }
+
+  // shipping is just whatever is left after the items
+  const shipping = total - subtotal;
 
   return (
     <main className="success-page">
@@ -34,44 +59,33 @@ export default function OrderSuccess() {
 
         {/* the items they bought */}
         <div className="receipt-items">
-          <div className="receipt-item">
-            <div className="receipt-item-thumb"></div>
-            <div className="receipt-item-info">
-              <div>
-                <span className="receipt-item-name">
-                  Professional Chef's Knife
-                </span>
-                <span className="receipt-item-qty">Qty: 1</span>
+          {purchasedItems.map((item) => (
+            <div className="receipt-item" key={item.id}>
+              <div className="receipt-item-thumb"></div>
+              <div className="receipt-item-info">
+                <div>
+                  <span className="receipt-item-name">{item.title}</span>
+                  <span className="receipt-item-qty">Qty: {item.cartQty}</span>
+                </div>
+                <span>{item.price} RWF</span>
               </div>
-              <span>$120.00</span>
             </div>
-          </div>
-
-          <div className="receipt-item">
-            <div className="receipt-item-thumb"></div>
-            <div className="receipt-item-info">
-              <div>
-                <span className="receipt-item-name">Non-Stick Skillet</span>
-                <span className="receipt-item-qty">Qty: 2</span>
-              </div>
-              <span>$85.00</span>
-            </div>
-          </div>
+          ))}
         </div>
 
         {/* the totals */}
         <div className="receipt-summary">
           <div className="receipt-summary-row">
             <span>Subtotal</span>
-            <span>$290.00</span>
+            <span>{subtotal.toLocaleString()} RWF</span>
           </div>
           <div className="receipt-summary-row">
             <span>Shipping</span>
-            <span>$10.00</span>
+            <span>{shipping.toLocaleString()} RWF</span>
           </div>
           <div className="receipt-summary-total">
             <span>Total</span>
-            <span>$300.00</span>
+            <span>{total.toLocaleString()} RWF</span>
           </div>
         </div>
       </div>

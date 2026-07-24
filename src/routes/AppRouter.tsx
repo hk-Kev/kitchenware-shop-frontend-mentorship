@@ -9,6 +9,7 @@ import SignIn from "../pages/SignIn";
 import SignUp from "../pages/SignUp";
 import AccountSettings from "../pages/AccountSettings";
 import OrderSuccess from "../pages/OrderSuccess";
+import AddProduct from "../pages/admin/AddProduct";
 
 export const router = createBrowserRouter([
   {
@@ -56,5 +57,10 @@ export const router = createBrowserRouter([
         element: <div>Dashboard Page Placeholder</div>,
       },
     ],
+  },
+  {
+    // admin panel has its own sidebar/topbar, so keep it outside MainLayout
+    path: "/admin/add-product",
+    element: <AddProduct />,
   },
 ]);
