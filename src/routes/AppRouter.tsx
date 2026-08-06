@@ -9,7 +9,10 @@ import SignIn from "../pages/SignIn";
 import SignUp from "../pages/SignUp";
 import AccountSettings from "../pages/AccountSettings";
 import OrderSuccess from "../pages/OrderSuccess";
+import NotFound from "../pages/NotFound";
 import AddProduct from "../pages/admin/AddProduct";
+import ManageProducts from "../pages/admin/ManageProducts";
+import EditProduct from "../pages/admin/EditProduct";
 
 export const router = createBrowserRouter([
   {
@@ -56,11 +59,26 @@ export const router = createBrowserRouter([
         path: "dashboard",
         element: <div>Dashboard Page Placeholder</div>,
       },
+      {
+        // catch-all, any url we don't know about lands on the 404 page
+        // (kept inside MainLayout so the navbar and footer still show)
+        path: "*",
+        element: <NotFound />,
+      },
     ],
   },
   {
     // admin panel has its own sidebar/topbar, so keep it outside MainLayout
     path: "/admin/add-product",
     element: <AddProduct />,
+  },
+  {
+    path: "/admin/manage-products",
+    element: <ManageProducts />,
+  },
+  {
+    // edit page for a single product, id comes from the url
+    path: "/admin/edit-product/:id",
+    element: <EditProduct />,
   },
 ]);

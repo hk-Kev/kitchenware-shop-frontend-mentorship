@@ -1,0 +1,61 @@
+/* the whole page, everything centered in one column */
+.notfound-page {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 6rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* the big "404" number at the top */
+.notfound-code {
+  font-size: 5rem;
+  font-weight: bold;
+  line-height: 1;
+  margin: 0;
+  color: #000;
+}
+
+.notfound-title {
+  font-size: 1.5rem;
+  margin: 1rem 0 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #000;
+}
+
+.notfound-message {
+  font-size: 1rem;
+  margin: 0 0 2rem;
+  color: #000;
+}
+
+/* black button that takes them back to the home page */
+.notfound-btn {
+  background-color: #000;
+  color: #fff;
+  border: none;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.notfound-btn:hover {
+  opacity: 0.8;
+}
+
+/* a bit tighter on phones */
+@media (max-width: 768px) {
+  .notfound-page {
+    padding: 4rem 1rem;
+  }
+
+  .notfound-code {
+    font-size: 3.5rem;
+  }
+}

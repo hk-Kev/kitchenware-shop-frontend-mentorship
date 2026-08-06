@@ -1,0 +1,78 @@
+/* ---------- Admin Sidebar ---------- */
+/* these styles used to live in AddProduct.css, moved here so we do not repeat them */
+.admin-sidebar {
+  width: 256px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5em 1em;
+  /* black panel, white text, keeps things strictly black and white */
+  background: #000000;
+  color: #ffffff;
+  border-right: 2px solid #000000;
+}
+.admin-brand {
+  margin-bottom: 2.5em;
+}
+.admin-brand h1 {
+  font-size: 1.2em;
+  font-weight: 600;
+  margin: 0;
+}
+.admin-brand p {
+  font-size: 0.75em;
+  margin: 0.4em 0 0;
+}
+
+.admin-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  flex-grow: 1;
+}
+.admin-nav-link {
+  display: block;
+  padding: 0.75em 1em;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+}
+.admin-nav-link:hover {
+  /* flip to white bg, black text on hover */
+  background: #ffffff;
+  color: #000000;
+}
+/* the page we are currently on */
+.admin-nav-link.active {
+  background: #ffffff;
+  color: #000000;
+  font-weight: 700;
+}
+
+.admin-sidebar-footer {
+  margin-top: auto;
+}
+.admin-logout-btn {
+  width: 100%;
+  padding: 0.75em 1em;
+  background: #000000;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  font-size: 1em;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+.admin-logout-btn:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* stack on small screens */
+@media (max-width: 768px) {
+  .admin-sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 2px solid #000000;
+  }
+}

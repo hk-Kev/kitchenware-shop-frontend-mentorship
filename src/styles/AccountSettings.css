@@ -81,6 +81,14 @@
   justify-content: flex-end;
 }
 
+/* subtle save confirmation, soft gray so it stays quiet */
+.account-success {
+  margin-top: 0.75em;
+  text-align: right;
+  font-size: 0.85em;
+  color: #666666;
+}
+
 /* the black buttons, flip to white on hover */
 .account-button {
   background: #000000;

@@ -6,74 +6,7 @@
   color: #000000;
 }
 
-/* ---------- Sidebar ---------- */
-.admin-sidebar {
-  width: 256px;
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  padding: 1.5em 1em;
-  /* black panel, white text, keeps things strictly black and white */
-  background: #000000;
-  color: #ffffff;
-  border-right: 2px solid #000000;
-}
-.admin-brand {
-  margin-bottom: 2.5em;
-}
-.admin-brand h1 {
-  font-size: 1.2em;
-  font-weight: 600;
-  margin: 0;
-}
-.admin-brand p {
-  font-size: 0.75em;
-  margin: 0.4em 0 0;
-}
-
-.admin-nav-links {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25em;
-  flex-grow: 1;
-}
-.admin-nav-link {
-  display: block;
-  padding: 0.75em 1em;
-  color: #ffffff;
-  text-decoration: none;
-  font-weight: 500;
-}
-.admin-nav-link:hover {
-  /* flip to white bg, black text on hover */
-  background: #ffffff;
-  color: #000000;
-}
-/* the page we are currently on */
-.admin-nav-link.active {
-  background: #ffffff;
-  color: #000000;
-  font-weight: 700;
-}
-
-.admin-sidebar-footer {
-  margin-top: auto;
-}
-.admin-logout-btn {
-  width: 100%;
-  padding: 0.75em 1em;
-  background: #000000;
-  color: #ffffff;
-  border: 2px solid #ffffff;
-  font-size: 1em;
-  font-weight: 700;
-  cursor: pointer;
-  text-align: left;
-}
-.admin-logout-btn:hover {
-  background: #ffffff;
-  color: #000000;
-}
+/* sidebar styles now live in components/admin/AdminSidebar.css */
 
 /* ---------- Main ---------- */
 .admin-main {
@@ -147,6 +80,29 @@
   margin: 0 0 1em;
   padding-bottom: 0.5em;
   border-bottom: 2px solid #000000;
+}
+
+/* title row with the little product image beside it */
+.admin-edit-heading {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin-bottom: 1em;
+}
+.admin-edit-heading .admin-section-title {
+  margin: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+  flex: 1;
+}
+/* small preview thumbnail, subtle border so the admin knows what they're editing */
+.admin-edit-thumb {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border: 1px solid #d5d5d5;
+  border-radius: 6px;
+  flex-shrink: 0;
 }
 
 /* two up on desktop, stacks on mobile */
@@ -277,15 +233,18 @@
   color: #000000;
 }
 
+/* subtle submit confirmation under the form, soft gray so it stays quiet */
+.admin-success {
+  margin: 1em 0 0;
+  text-align: right;
+  font-size: 0.85em;
+  color: #666666;
+}
+
 /* stack everything on small screens */
 @media (max-width: 768px) {
   .admin-shell {
     flex-direction: column;
-  }
-  .admin-sidebar {
-    width: 100%;
-    border-right: none;
-    border-bottom: 2px solid #000000;
   }
   .admin-grid {
     grid-template-columns: 1fr;

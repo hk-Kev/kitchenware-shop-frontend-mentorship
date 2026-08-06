@@ -1,0 +1,247 @@
+/* whole admin screen, sidebar + main sitting side by side */
+.admin-shell {
+  display: flex;
+  min-height: 100vh;
+  background: #ffffff;
+  color: #000000;
+}
+
+/* ---------- Main ---------- */
+.admin-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+  padding: 0 2em;
+  border-bottom: 2px solid #000000;
+}
+.admin-topbar-title {
+  font-size: 1.2em;
+  font-weight: 700;
+}
+.admin-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.admin-avatar {
+  width: 32px;
+  height: 32px;
+  border: 2px solid #000000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.admin-avatar .material-symbols-outlined {
+  font-size: 20px;
+}
+
+/* ---------- Table canvas ---------- */
+.admin-canvas {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2em;
+  /* very light gray page background so the white card stands out */
+  background: #f9f9f9;
+}
+
+/* the white card that holds the table */
+.manage-card {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+  padding: 2em;
+}
+
+.manage-header {
+  margin-bottom: 1.5em;
+  padding-bottom: 1em;
+  border-bottom: 1px solid #e2e2e2;
+}
+.manage-title {
+  font-size: 1.4em;
+  font-weight: 600;
+  margin: 0;
+}
+.manage-subtitle {
+  margin: 0.4em 0 0;
+  color: #6b6b6b;
+  font-size: 0.9em;
+}
+
+/* search box sitting above the table */
+.manage-search {
+  margin-bottom: 1.25em;
+}
+.manage-search-input {
+  width: 100%;
+  padding: 0.65em 0.9em;
+  font-size: 0.95em;
+  color: #000000;
+  background: #ffffff;
+  border: 1px solid #d5d5d5;
+  border-radius: 6px;
+  font-family: inherit;
+}
+.manage-search-input::placeholder {
+  color: #9a9a9a;
+}
+.manage-search-input:focus {
+  outline: none;
+  border-color: #b0b0b0;
+  box-shadow: 0 0 0 1px #e2e2e2;
+}
+
+/* the actual products table */
+.manage-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.manage-table th {
+  text-align: left;
+  padding: 0.75em 1em;
+  font-size: 0.75em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6b6b6b;
+  /* light gray header strip */
+  background: #f3f3f3;
+  border-bottom: 1px solid #e2e2e2;
+}
+.manage-table td {
+  padding: 0.75em 1em;
+  border-bottom: 1px solid #eeeeee;
+  font-size: 0.95em;
+  vertical-align: middle;
+}
+/* subtle gray hover so rows are easy to follow */
+.manage-table tbody tr:hover {
+  background: #fafafa;
+}
+
+/* product cell with the little image next to the name */
+.manage-product-cell {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.manage-thumb {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: #e0e0e0;
+  flex-shrink: 0;
+}
+.manage-product-name {
+  font-weight: 500;
+}
+.manage-muted {
+  color: #6b6b6b;
+}
+
+/* small stock badges, strict black-and-white aesthetic */
+.manage-badge {
+  display: inline-block;
+  padding: 0.25em 0.7em;
+  font-size: 0.75em;
+  font-weight: 600;
+  border-radius: 999px;
+}
+.manage-badge-in {
+  background: #000000;
+  color: #ffffff;
+  border: none;
+}
+.manage-badge-out {
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #000000;
+}
+
+/* keep the action column tidy on the right */
+.manage-action-col {
+  text-align: right;
+}
+
+/* edit link sits just before the delete button */
+.manage-edit-link {
+  display: inline-block;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #d5d5d5;
+  padding: 0.4em 1em;
+  font-size: 0.85em;
+  font-weight: 600;
+  border-radius: 6px;
+  text-decoration: none;
+  margin-right: 0.5em;
+}
+.manage-edit-link:hover {
+  background: #f3f3f3;
+  border-color: #b0b0b0;
+}
+
+.manage-delete-btn {
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #000000;
+  padding: 0.4em 1em;
+  font-size: 0.85em;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.manage-delete-btn:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+/* pagination row under the table */
+.manage-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  margin-top: 1.5em;
+}
+.manage-page-btn {
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #d5d5d5;
+  padding: 0.45em 1.1em;
+  font-size: 0.85em;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.manage-page-btn:hover:not(:disabled) {
+  background: #f3f3f3;
+  border-color: #b0b0b0;
+}
+.manage-page-btn:disabled {
+  color: #b0b0b0;
+  border-color: #ececec;
+  cursor: not-allowed;
+}
+.manage-page-info {
+  font-size: 0.85em;
+  color: #6b6b6b;
+}
+
+/* stack sidebar on top on small screens */
+@media (max-width: 768px) {
+  .admin-shell {
+    flex-direction: column;
+  }
+}

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/AccountSettings.css";
 
@@ -10,27 +10,37 @@ export default function AccountSettings() {
   const savedUser = localStorage.getItem("kitchenbasics_user");
   const user = savedUser ? JSON.parse(savedUser) : null;
 
-  // kicking them out if not logged in
-  if (!user) {
-    navigate("/signin");
-    return null;
-  }
-
   // form fields pre-filled from the saved user (name might be empty)
-  const [name, setName] = useState(user.name || "");
-  const [email, setEmail] = useState(user.email || "");
+  const [name, setName] = useState(user ? user.name || "" : "");
+  const [email, setEmail] = useState(user ? user.email || "" : "");
+
+  // controls the little "Profile saved!" message under the button
+  const [showSuccess, setShowSuccess] = useState(false);
+
+  // kicking them out if not logged in, done in an effect so the hooks above
+  // always run in the same order
+  useEffect(() => {
+    if (!savedUser) {
+      navigate("/signin");
+    }
+  }, [savedUser, navigate]);
 
   // saving new profile details back into local storage
   function handleSave() {
     const updatedUser = { ...user, name: name, email: email };
     localStorage.setItem("kitchenbasics_user", JSON.stringify(updatedUser));
-    alert("Profile updated");
+    setShowSuccess(true);
   }
 
   // clears local storage and sends them back home
   function handleLogout() {
     localStorage.removeItem("kitchenbasics_user");
     navigate("/");
+  }
+
+  // nothing to show while the effect above is redirecting them to sign in
+  if (!user) {
+    return null;
   }
 
   return (
@@ -77,6 +87,8 @@ export default function AccountSettings() {
               Save Changes
             </button>
           </div>
+          {/* subtle confirmation, only shows after a save */}
+          {showSuccess && <p className="account-success">Profile saved!</p>}
         </section>
 
         {/* reset password section */}

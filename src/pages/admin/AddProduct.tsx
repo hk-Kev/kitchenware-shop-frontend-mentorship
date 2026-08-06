@@ -1,9 +1,19 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import AdminSidebar from "../../components/admin/AdminSidebar";
 import "../../styles/admin/AddProduct.css";
 
 export default function AddProduct() {
   const navigate = useNavigate();
+
+  // only admins are allowed on this page, so check on load
+  useEffect(() => {
+    const savedUser = localStorage.getItem("kitchenbasics_user");
+    const user = savedUser ? JSON.parse(savedUser) : null;
+    if (!user || user.role !== "admin") {
+      navigate("/signin");
+    }
+  }, [navigate]);
 
   // form fields, all controlled state
   const [title, setTitle] = useState("");
@@ -12,9 +22,12 @@ export default function AddProduct() {
   const [stock, setStock] = useState("");
   const [description, setDescription] = useState("");
 
+  // controls the little "Product added successfully!" message under the form
+  const [showSuccess, setShowSuccess] = useState(false);
+
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    alert("Product added successfully!");
+    setShowSuccess(true);
 
     // clearing the form
     setTitle("");
@@ -24,52 +37,10 @@ export default function AddProduct() {
     setDescription("");
   }
 
-  function handleLogout() {
-    // kick the admin out and send them back to sign in
-    localStorage.removeItem("kitchenbasics_user");
-    navigate("/signin");
-  }
-
   return (
     <div className="admin-shell">
-      {/* left sidebar */}
-      <nav className="admin-sidebar">
-        <div className="admin-brand">
-          <h1> Admin</h1>
-          <p>KitchenBasics Management</p>
-        </div>
-
-        <div className="admin-nav-links">
-          {/* these do not go anywhere yet */}
-          <a href="#" className="admin-nav-link">
-            Dashboard
-          </a>
-          <a href="#" className="admin-nav-link">
-            Manage Products
-          </a>
-          {/* this is the page we are on, so mark it active */}
-          <a href="#" className="admin-nav-link active">
-            Add New Product
-          </a>
-          <a href="#" className="admin-nav-link">
-            Customer Reviews
-          </a>
-          <a href="#" className="admin-nav-link">
-            Order History
-          </a>
-        </div>
-
-        {/* logout sits at the bottom */}
-        <div className="admin-sidebar-footer">
-          <button
-            type="button"
-            className="admin-logout-btn"
-            onClick={handleLogout}
-          >
-            Logout
-          </button>
-        </div>
-      </nav>
+      {/* left sidebar, now a shared component */}
+      <AdminSidebar active="add-product" />
 
       {/* main content on the right */}
       <div className="admin-main">
@@ -128,9 +99,9 @@ export default function AddProduct() {
 
                   <div className="admin-grid">
                     <div className="admin-field">
-                      <label htmlFor="price">Price (USD)</label>
+                      <label htmlFor="price">Price (RWF)</label>
                       <div className="admin-price-wrap">
-                        <span className="admin-price-symbol">$</span>
+                        <span className="admin-price-symbol">rwf</span>
                         <input
                           id="price"
                           type="number"
@@ -206,6 +177,11 @@ export default function AddProduct() {
                     Save Product
                   </button>
                 </div>
+
+                {/* subtle confirmation, only shows after a submit */}
+                {showSuccess && (
+                  <p className="admin-success">Product added successfully!</p>
+                )}
               </form>
             </div>
           </div>

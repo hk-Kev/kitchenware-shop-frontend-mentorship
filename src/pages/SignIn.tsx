@@ -45,7 +45,7 @@ export default function SignIn() {
     if (found) {
       const user = { email: found.email, role: found.role };
       localStorage.setItem("kitchenbasics_user", JSON.stringify(user));
-      // alert("Login successful");
+      // the redirect below is enough feedback, no alert needed
       // sending admins straight to the panel
       if (found.role === "admin") {
         navigate("/admin/add-product");
