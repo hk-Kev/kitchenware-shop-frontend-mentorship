@@ -1,52 +1,10 @@
-import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 import "../styles/Cart.css";
 
-// typing the local storage stuff, shape of one thing in the cart
-interface CartItem {
-  id: string | number;
-  title: string;
-  price: string;
-  category?: string;
-  subcategory?: string;
-  cartQty: number;
-}
-
 export default function Cart() {
-  // grabbing whatever is saved in local storage, or an empty list if nothing
-  const [cartItems, setCartItems] = useState<CartItem[]>(() => {
-    const saved = localStorage.getItem("kitchenbasics_cart");
-    return saved ? JSON.parse(saved) : [];
-  });
-
-  // save to local storage every time the cart changes
-  useEffect(() => {
-    localStorage.setItem("kitchenbasics_cart", JSON.stringify(cartItems));
-  }, [cartItems]);
-
-  // plus button
-  function increaseQty(id: string | number) {
-    const updated = cartItems.map((item) =>
-      item.id === id ? { ...item, cartQty: item.cartQty + 1 } : item,
-    );
-    setCartItems(updated);
-  }
-
-  // minus button, don't let it go under 1
-  function decreaseQty(id: string | number) {
-    const updated = cartItems.map((item) =>
-      item.id === id && item.cartQty > 1
-        ? { ...item, cartQty: item.cartQty - 1 }
-        : item,
-    );
-    setCartItems(updated);
-  }
-
-  // delete button
-  function removeItem(id: string | number) {
-    const updated = cartItems.filter((item) => item.id !== id);
-    setCartItems(updated);
-  }
+  // grabbing global cart state
+  const { cartItems, removeFromCart, updateQuantity } = useCart();
 
   // quick math to figure out the total price
   // we remove the comma from "145,000" so javascript can do math on it
@@ -93,10 +51,10 @@ export default function Cart() {
 
               <div className="cart-item-actions">
                 <div className="cart-qty-box">
-                  {/* minus button */}
+                  {/* minus button, the context stops it going under 1 */}
                   <button
                     className="cart-qty-btn"
-                    onClick={() => decreaseQty(item.id)}
+                    onClick={() => updateQuantity(item.id, item.cartQty - 1)}
                   >
                     -
                   </button>
@@ -104,7 +62,7 @@ export default function Cart() {
                   {/* plus button */}
                   <button
                     className="cart-qty-btn"
-                    onClick={() => increaseQty(item.id)}
+                    onClick={() => updateQuantity(item.id, item.cartQty + 1)}
                   >
                     +
                   </button>
@@ -117,7 +75,7 @@ export default function Cart() {
               <button
                 className="cart-remove-btn"
                 title="Remove item"
-                onClick={() => removeItem(item.id)}
+                onClick={() => removeFromCart(item.id)}
               >
                 x
               </button>

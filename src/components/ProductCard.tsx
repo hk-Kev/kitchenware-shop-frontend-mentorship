@@ -1,5 +1,6 @@
 import "../styles/ProductCard.css";
 import { Link } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 
 interface ProductCardProp {
   id: string | number;
@@ -22,17 +23,6 @@ function renderStars(rating: number) {
   return stars;
 }
 
-// shape of one thing in the cart
-interface CartItem {
-  id: string | number;
-  title: string;
-  price: string;
-  img?: string;
-  category?: string;
-  subcategory?: string;
-  cartQty: number;
-}
-
 export default function ProductCard({
   id,
   img,
@@ -41,28 +31,15 @@ export default function ProductCard({
   rating,
   reviewCount,
 }: ProductCardProp) {
+  // grabbing global cart state
+  const { addToCart } = useCart();
+
   // treat missing or placeholder images as no image
   const isPlaceholder = !img || img.includes("placeholder");
 
-  // runs when you click Add
-  function addToCart() {
-    // grab whatever is already in local storage
-    const saved = localStorage.getItem("kitchenbasics_cart");
-    const cart: CartItem[] = saved ? JSON.parse(saved) : [];
-
-    // check if this product is already in the cart
-    const found = cart.find((item) => item.id === id);
-
-    if (found) {
-      // already there so just bump the quantity
-      found.cartQty = found.cartQty + 1;
-    } else {
-      // brand new item, add it with qty 1
-      cart.push({ id, title, price, img, cartQty: 1 });
-    }
-
-    // saving to local storage
-    localStorage.setItem("kitchenbasics_cart", JSON.stringify(cart));
+  // runs when you click Add, context handles the stacking
+  function handleAddToCart() {
+    addToCart({ id, title, price, img, cartQty: 1 });
   }
 
   return (
@@ -92,7 +69,7 @@ export default function ProductCard({
           onClick={(e) => {
             // stop the link from clicking
             e.preventDefault();
-            addToCart();
+            handleAddToCart();
           }}
         >
           Add

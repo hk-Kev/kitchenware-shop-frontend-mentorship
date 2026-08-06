@@ -1,26 +1,13 @@
-import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 import "../styles/Checkout.css";
-
-// shape of one thing in the cart
-interface CartItem {
-  id: string | number;
-  title: string;
-  price: string;
-  category?: string;
-  subcategory?: string;
-  cartQty: number;
-}
 
 export default function Checkout() {
   // so we can send them to the success page after they order
   const navigate = useNavigate();
 
-  // grab the cart out of local storage, empty list if nothing is there
-  const [cartItems] = useState<CartItem[]>(() => {
-    const saved = localStorage.getItem("kitchenbasics_cart");
-    return saved ? JSON.parse(saved) : [];
-  });
+  // grabbing global cart state
+  const { cartItems, clearCart } = useCart();
 
   // flat shipping fee
   const shipping = 2000;
@@ -38,8 +25,8 @@ export default function Checkout() {
   function placeOrder() {
     // passing the cart data before we delete it
     navigate("/success", { state: { purchasedItems: cartItems, subtotal, total } });
-    // now empty the cart out of local storage
-    localStorage.removeItem("kitchenbasics_cart");
+    // now empty the cart out
+    clearCart();
   }
 
   return (

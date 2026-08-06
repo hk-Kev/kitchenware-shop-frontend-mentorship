@@ -6,10 +6,17 @@ import {
   faBars,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
+import { useCart } from "../context/CartContext";
 import "../styles/Navbar.css";
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  // grabbing global cart state
+  const { cartItems } = useCart();
+
+  // adding up every qty, not just the number of rows
+  const totalItems = cartItems.reduce((sum, item) => sum + item.cartQty, 0);
 
   // grab the logged in user out of local storage, null if nobody is logged in
   const savedUser = localStorage.getItem("kitchenbasics_user");
@@ -38,9 +45,11 @@ export default function Navbar() {
           </a>
         </div>
         <div className="nav-actions">
-          {/* link to cart */}
+          {/* link to cart, with the live count next to it */}
           <Link to="/cart" id="cart-icon">
             <FontAwesomeIcon icon={faCartShopping} />
+            {/* only show the bracket if there's actually something in there */}
+            {totalItems > 0 && <span className="cart-count">({totalItems})</span>}
           </Link>
           {/* profile icon routing, admins to the panel, users to account, otherwise sign in */}
           <Link

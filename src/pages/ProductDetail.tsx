@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useLocation } from "react-router-dom";
 import { mockProducts } from "../data/mockProducts";
+import { useCart } from "../context/CartContext";
 import "../styles/ProductDetail.css";
 // import ProductCard from "../components/ProductCard";
 
@@ -15,19 +16,12 @@ function renderStars(rating: number) {
   return stars;
 }
 
-// shape of one thing in the cart
-interface CartItem {
-  id: string | number;
-  title: string;
-  price: string;
-  category?: string;
-  subcategory?: string;
-  cartQty: number;
-}
-
 export default function ProductDetail() {
   //grabbing the id from the url
   const { id } = useParams();
+
+  // grabbing global cart state
+  const { addToCart } = useCart();
 
   //finding the exact item in our mouck data
 
@@ -57,34 +51,20 @@ export default function ProductDetail() {
   }
 
   // runs when you hit Add to Cart
-  function addToCart() {
+  function handleAddToCart() {
     // safety check so typescript knows the product is really here
     if (!product) return;
 
-    // grab whatever is already in local storage
-    const saved = localStorage.getItem("kitchenbasics_cart");
-    const cart: CartItem[] = saved ? JSON.parse(saved) : [];
-
-    // check if this product is already in the cart
-    const found = cart.find((item) => item.id === product.id);
-
-    if (found) {
-      // already there so just add the qty they picked
-      found.cartQty = found.cartQty + qty;
-    } else {
-      // brand new item, add it with the picked qty
-      cart.push({
-        id: product.id,
-        title: product.title,
-        price: product.price,
-        category: product.category,
-        subcategory: product.subcategory,
-        cartQty: qty,
-      });
-    }
-
-    // saving to local storage
-    localStorage.setItem("kitchenbasics_cart", JSON.stringify(cart));
+    // context handles the stacking if it's already in the cart
+    addToCart({
+      id: product.id,
+      title: product.title,
+      price: product.price,
+      img: product.images[0],
+      category: product.category,
+      subcategory: product.subcategory,
+      cartQty: qty,
+    });
   }
 
   return (
@@ -153,7 +133,7 @@ export default function ProductDetail() {
             <button
               className="pd-cart-btn"
               disabled={!product.inStock}
-              onClick={addToCart}
+              onClick={handleAddToCart}
             >
               {product.inStock ? "Add to Cart" : "Sold Out"}
             </button>
