@@ -13,6 +13,7 @@ import NotFound from "../pages/NotFound";
 import AddProduct from "../pages/admin/AddProduct";
 import ManageProducts from "../pages/admin/ManageProducts";
 import EditProduct from "../pages/admin/EditProduct";
+import ProtectedRoute from "../components/admin/ProtectedRoute";
 
 export const router = createBrowserRouter([
   {
@@ -68,17 +69,24 @@ export const router = createBrowserRouter([
     ],
   },
   {
-    // admin panel has its own sidebar/topbar, so keep it outside MainLayout
-    path: "/admin/add-product",
-    element: <AddProduct />,
-  },
-  {
-    path: "/admin/manage-products",
-    element: <ManageProducts />,
-  },
-  {
-    // edit page for a single product, id comes from the url
-    path: "/admin/edit-product/:id",
-    element: <EditProduct />,
+    // admin panel has its own sidebar/topbar, so keep it outside MainLayout.
+    // the guard sits on the parent so every page under it is covered
+    path: "/admin",
+    element: <ProtectedRoute />,
+    children: [
+      {
+        path: "add-product",
+        element: <AddProduct />,
+      },
+      {
+        path: "manage-products",
+        element: <ManageProducts />,
+      },
+      {
+        // edit page for a single product, id comes from the url
+        path: "edit-product/:id",
+        element: <EditProduct />,
+      },
+    ],
   },
 ]);

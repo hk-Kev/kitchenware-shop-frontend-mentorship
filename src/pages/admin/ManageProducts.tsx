@@ -1,20 +1,11 @@
-import { useState, useEffect } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import AdminSidebar from "../../components/admin/AdminSidebar";
 import { mockProducts } from "../../data/mockProducts";
 import "../../styles/admin/ManageProducts.css";
 
 export default function ManageProducts() {
-  const navigate = useNavigate();
-
-  // only admins are allowed on this page, so check on load
-  useEffect(() => {
-    const savedUser = localStorage.getItem("kitchenbasics_user");
-    const user = savedUser ? JSON.parse(savedUser) : null;
-    if (!user || user.role !== "admin") {
-      navigate("/signin");
-    }
-  }, [navigate]);
+  // no auth check here anymore, ProtectedRoute handles it for the whole /admin section
 
   // load the products into state so we can remove them later
   const [products, setProducts] = useState(mockProducts);

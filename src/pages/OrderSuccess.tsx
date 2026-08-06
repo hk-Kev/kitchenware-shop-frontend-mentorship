@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import type { CartItem } from "../context/CartContext";
 import "../styles/OrderSuccess.css";
 
 // making a fake order number like "#KB-4821"
@@ -59,7 +60,7 @@ export default function OrderSuccess() {
 
         {/* the items they bought */}
         <div className="receipt-items">
-          {purchasedItems.map((item) => (
+          {purchasedItems.map((item: CartItem) => (
             <div className="receipt-item" key={item.id}>
               <div className="receipt-item-thumb"></div>
               <div className="receipt-item-info">

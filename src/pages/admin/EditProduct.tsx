@@ -1,26 +1,17 @@
-import { useState, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useState } from "react";
+import { useParams } from "react-router-dom";
 import AdminSidebar from "../../components/admin/AdminSidebar";
 import { mockProducts } from "../../data/mockProducts";
 import "../../styles/admin/AddProduct.css";
 
 export default function EditProduct() {
-  const navigate = useNavigate();
+  // no auth check here anymore, ProtectedRoute handles it for the whole /admin section
 
   // grabbing the id from the url
   const { id } = useParams();
 
   // finding the product we want to edit
   const product = mockProducts.find((p) => p.id === id);
-
-  // only admins are allowed on this page, so check on load
-  useEffect(() => {
-    const savedUser = localStorage.getItem("kitchenbasics_user");
-    const user = savedUser ? JSON.parse(savedUser) : null;
-    if (!user || user.role !== "admin") {
-      navigate("/signin");
-    }
-  }, [navigate]);
 
   // form fields, pre-filled with the product's current details
   const [title, setTitle] = useState(product ? product.title : "");
