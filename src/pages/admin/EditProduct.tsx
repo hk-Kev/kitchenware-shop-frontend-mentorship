@@ -29,12 +29,13 @@ export default function EditProduct() {
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     // saving the edits back onto the product, including the stock status
-    if (product) {
-      product.title = title;
-      product.category = category as typeof product.category;
-      product.price = price;
-      product.description = description;
-      product.inStock = inStock;
+    const productToUpdate = mockProducts.find((p) => p.id === id);
+    if (productToUpdate) {
+      productToUpdate.title = title;
+      productToUpdate.category = category as typeof productToUpdate.category;
+      productToUpdate.price = price;
+      productToUpdate.description = description;
+      productToUpdate.inStock = inStock;
     }
     // just showing the inline confirmation for now, no alert
     setShowSuccess(true);

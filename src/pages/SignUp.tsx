@@ -19,11 +19,29 @@ export default function SignUp() {
   const [password, setPassword] = useState("");
 
   // runs when they submit the sign up form
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    // no real backend yet, so just pretend it worked and send them to sign in
-    alert("Account created. Please sign in.");
-    navigate("/signin");
+    
+    const nameParts = name.trim().split(" ");
+    const firstName = nameParts[0];
+    const lastName = nameParts.length > 1 ? nameParts.slice(1).join(" ") : undefined;
+
+    try {
+      const res = await fetch("http://localhost:5000/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ firstName, lastName, email, password }),
+      });
+      
+      if (res.ok) {
+        navigate("/signin");
+      } else {
+        const errData = await res.json();
+        console.error("Registration failed:", errData);
+      }
+    } catch (err) {
+      console.error(err);
+    }
   }
 
   return (

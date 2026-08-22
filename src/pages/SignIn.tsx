@@ -2,18 +2,6 @@ import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "../styles/SignIn.css";
 
-const fakeUsers = [
-  {
-    email: "admin@kitchenbasics.com",
-    password: "admin123",
-    role: "admin",
-  },
-  {
-    email: "user@kitchenbasics.com",
-    password: "user123",
-    role: "user",
-  },
-];
 
 export default function SignIn() {
   const navigate = useNavigate();
@@ -35,27 +23,33 @@ export default function SignIn() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
-    const found = fakeUsers.find(
-      (u) => u.email === email && u.password === password,
-    );
+    try {
+      const res = await fetch("http://localhost:5000/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
 
-    if (found) {
-      const user = { email: found.email, role: found.role };
-      localStorage.setItem("kitchenbasics_user", JSON.stringify(user));
-      // the redirect below is enough feedback, no alert needed
-      // sending admins straight to the panel
-      if (found.role === "admin") {
-        navigate("/admin/add-product");
+      if (res.ok) {
+        const user = await res.json();
+        localStorage.setItem("kitchenbasics_user", JSON.stringify(user));
+
+        if (user.role === "admin") {
+          navigate("/admin/add-product");
+        } else {
+          navigate("/");
+        }
       } else {
-        navigate("/");
+        setError("Invalid email or password.");
       }
-    } else {
-      setError("Invalid email or password. Please try again.");
+    } catch (_err) {
+      setError("Network error.");
     }
   }
+
 
   return (
     <main className="auth-page">
