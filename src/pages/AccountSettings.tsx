@@ -1,41 +1,94 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import "../styles/AccountSettings.css";
 
 export default function AccountSettings() {
-  // so we can bounce people around after logout or if they aren't logged in
   const navigate = useNavigate();
-
-  // grab the logged in user out of local storage
-  const savedUser = localStorage.getItem("kitchenbasics_user");
-  const user = savedUser ? JSON.parse(savedUser) : null;
+  const { user, token, logout, updateUser, isLoading } = useAuth();
 
   // form fields pre-filled from the saved user (name might be empty)
-  const [name, setName] = useState(user ? user.name || "" : "");
+  const [name, setName] = useState(user ? `${user.firstName || ""} ${user.lastName || ""}`.trim() : "");
   const [email, setEmail] = useState(user ? user.email || "" : "");
 
-  // controls the little "Profile saved!" message under the button
   const [showSuccess, setShowSuccess] = useState(false);
 
-  // kicking them out if not logged in, done in an effect so the hooks above
-  // always run in the same order
+  // password form fields
+  const [currentPass, setCurrentPass] = useState("");
+  const [newPass, setNewPass] = useState("");
+  const [confirmPass, setConfirmPass] = useState("");
+  const [passError, setPassError] = useState("");
+  const [passSuccess, setPassSuccess] = useState(false);
+
+  // set form fields once user loads
   useEffect(() => {
-    if (!savedUser) {
+    if (user) {
+      setName(`${user.firstName || ""} ${user.lastName || ""}`.trim());
+      setEmail(user.email || "");
+    }
+  }, [user]);
+
+  // kicking them out if not logged in
+  useEffect(() => {
+    if (!isLoading && !user) {
       navigate("/signin");
     }
-  }, [savedUser, navigate]);
+  }, [user, isLoading, navigate]);
 
-  // saving new profile details back into local storage
   function handleSave() {
-    const updatedUser = { ...user, name: name, email: email };
-    localStorage.setItem("kitchenbasics_user", JSON.stringify(updatedUser));
-    setShowSuccess(true);
+    if (user) {
+      // In a real app we'd save to the backend here
+      const nameParts = name.trim().split(" ");
+      const firstName = nameParts[0];
+      const lastName = nameParts.length > 1 ? nameParts.slice(1).join(" ") : "";
+      const updatedUser = { ...user, firstName, lastName, email };
+      updateUser(updatedUser);
+      setShowSuccess(true);
+    }
   }
 
-  // clears local storage and sends them back home
   function handleLogout() {
-    localStorage.removeItem("kitchenbasics_user");
-    navigate("/");
+    logout();
+  }
+
+  async function handlePasswordReset() {
+    setPassError("");
+    setPassSuccess(false);
+
+    if (newPass !== confirmPass) {
+      setPassError("New passwords do not match.");
+      return;
+    }
+
+    try {
+      const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:5000";
+      const res = await fetch(`${apiUrl}/api/auth/change-password`, {
+        method: "POST",
+        headers: { 
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}` 
+        },
+        body: JSON.stringify({ email: user.email, oldPassword: currentPass, newPassword: newPass }),
+      });
+
+      if (res.ok) {
+        setPassSuccess(true);
+        setCurrentPass("");
+        setNewPass("");
+        setConfirmPass("");
+      } else {
+        const errData = await res.json();
+        if (errData.issues && errData.issues.length > 0) {
+          setPassError(errData.issues[0].message);
+        } else if (errData.error) {
+          setPassError(errData.error);
+        } else {
+          setPassError("Something went wrong.");
+        }
+      }
+    } catch (_err) {
+      setPassError("Network error. Please try again.");
+    }
   }
 
   // nothing to show while the effect above is redirecting them to sign in
@@ -103,13 +156,21 @@ export default function AccountSettings() {
                 id="currentPass"
                 type="password"
                 className="account-input"
+                value={currentPass}
+                onChange={(e) => setCurrentPass(e.target.value)}
               />
             </div>
             <div className="account-field">
               <label className="account-label" htmlFor="newPass">
                 New Password
               </label>
-              <input id="newPass" type="password" className="account-input" />
+              <input 
+                id="newPass" 
+                type="password" 
+                className="account-input" 
+                value={newPass}
+                onChange={(e) => setNewPass(e.target.value)}
+              />
             </div>
             <div className="account-field">
               <label className="account-label" htmlFor="confirmPass">
@@ -119,11 +180,15 @@ export default function AccountSettings() {
                 id="confirmPass"
                 type="password"
                 className="account-input"
+                value={confirmPass}
+                onChange={(e) => setConfirmPass(e.target.value)}
               />
             </div>
           </div>
           <div className="account-actions">
-            <button type="button" className="account-button">
+            {passError && <p className="account-error" style={{ color: "red", margin: "10px 0", fontSize: "0.9em" }}>{passError}</p>}
+            {passSuccess && <p className="account-success">Password updated successfully!</p>}
+            <button type="button" className="account-button" onClick={handlePasswordReset}>
               Update Password
             </button>
           </div>

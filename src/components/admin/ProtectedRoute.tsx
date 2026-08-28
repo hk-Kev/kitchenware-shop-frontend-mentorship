@@ -1,10 +1,14 @@
 import { Navigate, Outlet } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 
 // one guard for the whole admin section, bouncing non-admins away globally
 export default function ProtectedRoute() {
-  // pulling whoever is logged in out of local storage
-  const savedUser = localStorage.getItem("kitchenbasics_user");
-  const user = savedUser ? JSON.parse(savedUser) : null;
+  const { user, isLoading } = useAuth();
+
+  // wait until we know who they are before making a decision
+  if (isLoading) {
+    return <div>Loading...</div>;
+  }
 
   // not logged in, or logged in but not an admin, so send them to sign in
   if (!user || user.role !== "admin") {

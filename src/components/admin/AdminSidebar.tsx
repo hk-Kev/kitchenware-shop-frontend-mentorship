@@ -1,15 +1,14 @@
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
 import "./AdminSidebar.css";
 
 // extracting the sidebar so we do not repeat this on every admin page
 // the "active" prop just tells us which link to highlight
 export default function AdminSidebar({ active }: { active?: string }) {
-  const navigate = useNavigate();
+  const { logout } = useAuth();
 
   function handleLogout() {
-    // kick the admin out and send them back to sign in
-    localStorage.removeItem("kitchenbasics_user");
-    navigate("/signin");
+    logout();
   }
 
   return (
@@ -20,6 +19,9 @@ export default function AdminSidebar({ active }: { active?: string }) {
       </div>
 
       <div className="admin-nav-links">
+        <a href="/" className="admin-nav-link">
+          &larr; Back to Store
+        </a>
         {/* this one does not go anywhere yet */}
         <a href="#" className="admin-nav-link">
           Dashboard

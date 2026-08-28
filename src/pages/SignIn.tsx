@@ -1,23 +1,21 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import "../styles/SignIn.css";
-
 
 export default function SignIn() {
   const navigate = useNavigate();
+  const { user, login } = useAuth();
 
   useEffect(() => {
-    const savedUser = localStorage.getItem("kitchenbasics_user");
-    if (savedUser) {
-      const user = JSON.parse(savedUser);
-      // admins go straight to the panel, everyone else to their account
+    if (user) {
       if (user.role === "admin") {
         navigate("/admin/add-product");
       } else {
         navigate("/account");
       }
     }
-  }, [navigate]);
+  }, [user, navigate]);
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -27,18 +25,19 @@ export default function SignIn() {
     e.preventDefault();
 
     try {
-      const res = await fetch("http://localhost:5000/auth/login", {
+      const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:5000";
+      const res = await fetch(`${apiUrl}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       });
 
       if (res.ok) {
-        const user = await res.json();
-        localStorage.setItem("kitchenbasics_user", JSON.stringify(user));
+        const data = await res.json();
+        login(data.user, data.token);
 
-        if (user.role === "admin") {
-          navigate("/admin/add-product");
+        if (data.user.role === "admin") {
+          navigate("/admin/manage-products");
         } else {
           navigate("/");
         }
@@ -49,7 +48,6 @@ export default function SignIn() {
       setError("Network error.");
     }
   }
-
 
   return (
     <main className="auth-page">

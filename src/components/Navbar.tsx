@@ -7,6 +7,7 @@ import {
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 import { useCart } from "../context/CartContext";
+import { useAuth } from "../context/AuthContext";
 import "../styles/Navbar.css";
 
 export default function Navbar() {
@@ -18,9 +19,8 @@ export default function Navbar() {
   // adding up every qty, not just the number of rows
   const totalItems = cartItems.reduce((sum, item) => sum + item.cartQty, 0);
 
-  // grab the logged in user out of local storage, null if nobody is logged in
-  const savedUser = localStorage.getItem("kitchenbasics_user");
-  const user = savedUser ? JSON.parse(savedUser) : null;
+  // grab the logged in user out of context
+  const { user } = useAuth();
 
   return (
     <nav>
@@ -43,6 +43,11 @@ export default function Navbar() {
           <a href="#" onClick={() => setIsMenuOpen(false)}>
             About
           </a>
+          {user && user.role === "admin" && (
+            <Link to="/admin/manage-products" onClick={() => setIsMenuOpen(false)}>
+              Admin Panel
+            </Link>
+          )}
         </div>
         <div className="nav-actions">
           {/* link to cart, with the live count next to it */}
@@ -63,6 +68,7 @@ export default function Navbar() {
             id="profile-icon"
           >
             <span className="material-symbols-outlined">person</span>
+            <span className="profile-text">{user ? user.firstName : "Log in"}</span>
           </Link>
           <button
             type="button"

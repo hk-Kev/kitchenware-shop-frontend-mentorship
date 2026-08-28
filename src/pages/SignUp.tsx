@@ -1,46 +1,58 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import "../styles/SignUp.css";
 
 export default function SignUp() {
   // so we can bounce them to the sign in page after
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   // bouncing logged in users away from the sign up page
   useEffect(() => {
-    if (localStorage.getItem("kitchenbasics_user")) {
+    if (user) {
       navigate("/account");
     }
-  }, [navigate]);
+  }, [user, navigate]);
 
   // holding the form fields
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
   // runs when they submit the sign up form
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    
+
     const nameParts = name.trim().split(" ");
     const firstName = nameParts[0];
-    const lastName = nameParts.length > 1 ? nameParts.slice(1).join(" ") : undefined;
+    const lastName =
+      nameParts.length > 1 ? nameParts.slice(1).join(" ") : undefined;
 
     try {
-      const res = await fetch("http://localhost:5000/auth/register", {
+      const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:5000";
+      const res = await fetch(`${apiUrl}/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ firstName, lastName, email, password }),
       });
-      
+
       if (res.ok) {
         navigate("/signin");
       } else {
         const errData = await res.json();
-        console.error("Registration failed:", errData);
+        // Zod validation errors come in an "issues" array, otherwise look for standard "error"
+        if (errData.issues && errData.issues.length > 0) {
+          setError(errData.issues[0].message);
+        } else if (errData.error) {
+          setError(errData.error);
+        } else {
+          setError("Something went wrong.");
+        }
       }
-    } catch (err) {
-      console.error(err);
+    } catch (_err) {
+      setError("Network error. Please try again.");
     }
   }
 
@@ -111,6 +123,9 @@ export default function SignUp() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
               />
+
+              {/* only show this if something went wrong */}
+              {error && <p className="auth-error">{error}</p>}
 
               <button type="submit" className="auth-button">
                 Sign Up
